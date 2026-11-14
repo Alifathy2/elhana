@@ -28,6 +28,7 @@
     <input class="f xt" id="inPass" data-i18n-ph="pass_ph" dir="ltr">
     <input class="f m3 hidden" id="inUrl" data-i18n-ph="m3u_ph" dir="ltr">
     <button class="f btn" id="btnLogin" data-i18n="addSignIn"></button>
+    <button class="f btn small phone-add-btn" id="btnPhoneAdd" data-i18n="phoneAddBtn"></button>
     <p id="loginMsg" class="msg"></p>
     <p class="disc" data-i18n="disc"></p>
   </div>
@@ -51,7 +52,7 @@
     <div class="brand">
       <div class="brand-logo-wrap"><img src="logo.png" alt=""></div>
       <div class="brand-txt">
-        <div class="brand-row"><span class="brand-main">EL HANA</span><span class="brand-sub">IPTV</span></div>
+        <div class="brand-row"><span class="brand-main hero-font">EL HANA</span><span class="brand-sub">IPTV</span></div>
         <span class="brand-tag">4K ULTRA STREAMING</span>
       </div>
     </div>
@@ -110,7 +111,8 @@
 <section id="main" class="screen hidden">
   <header>
     <nav id="tabs">
-      <button class="f btn small" id="btnCats"></button>
+      <button class="f tab home-tab" id="btnHome"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span data-i18n="home"></span></button>
+      <button class="f catsw" id="btnCats"><span class="catsw-lbl" data-i18n="catsLbl"></span><span class="sw-track"><i class="sw-knob"></i></span></button>
       <button class="f tab" data-type="live" data-i18n="live"></button>
       <button class="f tab" data-type="movies" data-i18n="movies"></button>
       <button class="f tab" data-type="series" data-i18n="series"></button>
@@ -118,7 +120,6 @@
     </nav>
     <div class="head-tools">
       <input class="f" id="search" data-i18n-ph="search_ph">
-      <button class="f btn small" id="btnHome" data-i18n="home"></button>
     </div>
   </header>
   <div class="body">
@@ -223,18 +224,40 @@
         <button class="f btn small" id="btnBgResetModal" style="width:100%;background:rgba(255,77,109,.2)" data-i18n="bgResetBtn"></button>
       </div>
     </div>
-    <div class="modal-b" style="margin-top:24px">
+    <p class="bg-warn" data-i18n="bgWarn"></p>
+    <div class="modal-b" style="margin-top:16px">
       <button class="f btn small" id="btnBgClose" style="width:240px" data-i18n="back"></button>
     </div>
   </div>
 </div>
 
-<!-- Welcome / splash (3 seconds) -->
-<div id="splash">
-  <img src="logo.png" alt="El Hana IPTV">
-  <div class="splash-name">El Hana IPTV</div>
+<!-- Add account from phone (QR) -->
+<div id="phonedlg" class="modal hidden">
+  <div class="modal-box phone-box">
+    <h2 class="terms-title" data-i18n="phoneTitle"></h2>
+    <div class="phone-grid">
+      <div class="phone-qr"><canvas id="qrCanvas" width="340" height="340"></canvas></div>
+      <div class="phone-steps">
+        <p data-i18n="phoneStep1"></p>
+        <p data-i18n="phoneStep2"></p>
+        <div id="phoneUrl" class="phone-url"></div>
+        <div id="phoneStatus" class="phone-status"></div>
+        <div class="phone-secure" data-i18n="phoneSecure"></div>
+      </div>
+    </div>
+    <div class="modal-b" style="margin-top:20px">
+      <button class="f btn small" id="btnPhoneClose" style="width:260px" data-i18n="cancel"></button>
+    </div>
+  </div>
 </div>
 
+<!-- Welcome / splash (short) -->
+<div id="splash">
+  <div class="splash-logo-wrap"><div class="splash-ring"></div><img src="logo.png" alt="El Hana IPTV"></div>
+  <div class="splash-name hero-font">EL HANA IPTV</div>
+</div>
+
+<script src="qr.js"></script>
 <script src="ota.js"></script>
 </body>
 </html>

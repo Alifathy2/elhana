@@ -414,3 +414,15 @@ body[data-ui=blade] .tile:focus{background:var(--c)}
 body:not([data-ui=classic]) #home .btn.small{border:2px solid #38f2ff;border-radius:14px;background:rgba(13,7,48,.9)}
 body:not([data-ui=classic]) #home .btn.small:focus{background:#38f2ff !important;color:#08132f !important}
 body:not([data-ui=classic]) #hwTime{text-shadow:0 0 24px #ff3df0}
+
+/* 2.5.1: hologram floor for portals + golden grid style */
+body[data-ui=portal] #home::after{content:"";position:absolute;z-index:-1;left:-50%;right:-50%;bottom:-120px;height:520px;pointer-events:none;transform:perspective(600px) rotateX(64deg);opacity:.4;background:repeating-linear-gradient(90deg,#8a4dff 0,#8a4dff 2px,transparent 2px,transparent 120px),repeating-linear-gradient(0deg,#8a4dff 0,#8a4dff 2px,transparent 2px,transparent 90px)}
+body[data-ui=portal] #home{z-index:0;overflow:hidden}
+body[data-ui=bento] #home{background:#08132f}
+body[data-ui=bento] .tiles{display:grid;grid-template-columns:680px 470px 470px;grid-template-rows:310px 310px;grid-gap:30px;justify-content:center;align-items:stretch;margin-top:44px}
+body[data-ui=bento] .tile{width:auto;height:auto;margin:0;border:0;border-radius:40px;background:#14285a;transform:none}
+body[data-ui=bento] .tile:nth-child(1){grid-row:1 / 3;background:#ffc247;color:#08132f}
+body[data-ui=bento] .tile:nth-child(1) svg,body[data-ui=bento] .tile:nth-child(1) svg *{border-color:#08132f;stroke:#08132f}
+body[data-ui=bento] .tile:nth-child(4){grid-column:2 / 4}
+body[data-ui=bento] .tile svg{width:150px;height:150px;padding:28px;border:0}
+body[data-ui=bento] .tile:focus{background:#ffc247;color:#08132f;outline:6px solid #fff;outline-offset:6px;transform:scale(1.03)}

@@ -2337,7 +2337,7 @@ var qrcode = function() {
       expires: 'ينتهي الاشتراك: ', live: 'البث المباشر', movies: 'الأفلام', series: 'المسلسلات', favorites: 'المفضلة', settings: 'الإعدادات', switchAcct: 'تغيير الحساب',
       home: 'الرئيسية', search_ph: 'بحث داخل القسم', hideCats: 'إخفاء الأقسام', showCats: 'إظهار الأقسام', noCats: 'لا توجد أقسام', noContent: 'لا يوجد محتوى',
       searchRes: 'نتائج البحث: ', more: 'عرض المزيد', newb: 'جديد', season: 'الموسم', episode: 'الحلقة', episodes: 'حلقات', noEps: 'لا توجد حلقات', loading: 'جاري التحميل…',
-      noFav: 'لا يوجد شيء في المفضلة بعد', favAdd: 'إضافة للمفضلة', favRemove: 'إزالة من المفضلة', favHint: 'الزر الأحمر في الريموت = إضافة / إزالة من المفضلة', allLbl: 'الكل',
+      noFav: 'لا يوجد شيء في المفضلة بعد', favAdd: 'إضافة للمفضلة', favRemove: 'إزالة من المفضلة', favHint: 'الزر الأحمر في الريموت = إضافة / إزالة من المفضلة', allLbl: 'الكل', secUi: 'الواجهة',
       play: 'تشغيل', noPlot: 'لا توجد تفاصيل متاحة', nowLbl: 'الآن: ', nextLbl: 'التالي: ', dirLbl: 'المخرج: ', castLbl: 'الممثلون: ', minShort: 'د',
       newOnSrv: 'جديد على السيرفر: ', movie1: 'فيلم', movieN: 'فيلم', series1: 'مسلسل', seriesN: 'مسلسل', and: 'و',
       resume: 'استكمال من ', buffering: 'جاري التحميل…', cantPlay: 'تعذر تشغيل هذا المحتوى', liveLbl: 'بث مباشر',
@@ -2363,7 +2363,7 @@ var qrcode = function() {
       expires: 'Expires: ', live: 'Live TV', movies: 'Movies', series: 'Series', favorites: 'Favorites', settings: 'Settings', switchAcct: 'Switch account',
       home: 'Home', search_ph: 'Search in this section', hideCats: 'Hide categories', showCats: 'Show categories', noCats: 'No categories', noContent: 'No content',
       searchRes: 'Search results: ', more: 'Show more', newb: 'NEW', season: 'Season', episode: 'Episode', episodes: 'episodes', noEps: 'No episodes', loading: 'Loading…',
-      noFav: 'Nothing in favorites yet', favAdd: 'Add to favorites', favRemove: 'Remove from favorites', favHint: 'Red remote button = add / remove favorite', allLbl: 'All',
+      noFav: 'Nothing in favorites yet', favAdd: 'Add to favorites', favRemove: 'Remove from favorites', favHint: 'Red remote button = add / remove favorite', allLbl: 'All', secUi: 'Interface',
       play: 'Play', noPlot: 'No details available', nowLbl: 'Now: ', nextLbl: 'Next: ', dirLbl: 'Director: ', castLbl: 'Cast: ', minShort: 'min',
       newOnSrv: 'New on your server: ', movie1: 'movie', movieN: 'movies', series1: 'series', seriesN: 'series', and: 'and',
       resume: 'Resuming from ', buffering: 'Loading…', cantPlay: 'Unable to play this content', liveLbl: 'LIVE',
@@ -2761,7 +2761,7 @@ var qrcode = function() {
     updHomeWidget();
   }
   function showHome() {
-    showScreen('home'); showHomeInfo();
+    busy(false); showScreen('home'); showHomeInfo();
     var tiles = document.querySelectorAll('.tile'), want = tiles[0];
     for (var i = 0; i < tiles.length; i++) if (tiles[i].getAttribute('data-type') === state.type) want = tiles[i];
     want.focus();
@@ -3392,12 +3392,17 @@ var qrcode = function() {
   }
   function renderSettings(sec) {
     setSec = sec;
-    var secs = [['general', 'secGeneral'], ['themes', 'secThemes'], ['time', 'secTime'], ['speedbar', 'secSpeedbar'], ['speedtest', 'secSpeedtest'], ['subinfo', 'secSubInfo'], ['devinfo', 'secDevInfo'], ['contact', 'secContact'], ['about', 'secAbout'], ['update', 'secUpdate'], ['cleardata', 'secClearData']], h = '', p = '', i;
+    var secs = [['general', 'secGeneral'], ['ui', 'secUi'], ['themes', 'secThemes'], ['time', 'secTime'], ['speedbar', 'secSpeedbar'], ['speedtest', 'secSpeedtest'], ['subinfo', 'secSubInfo'], ['devinfo', 'secDevInfo'], ['contact', 'secContact'], ['about', 'secAbout'], ['update', 'secUpdate'], ['cleardata', 'secClearData']], h = '', p = '', i;
     for (i = 0; i < secs.length; i++) h += '<button class="f sec' + (secs[i][0] === sec ? ' on' : '') + '" data-sec="' + secs[i][0] + '">' + tr(secs[i][1]) + '</button>';
     $('setSecs').innerHTML = h;
     if (sec === 'general') {
       p = '<div class="setrow"><div class="setlbl">' + tr('language') + '</div><div class="opts">' + optBtn('lang', 'ar', 'العربية', LANG === 'ar') + optBtn('lang', 'en', 'English', LANG === 'en') + '</div></div>' +
         '<div class="setrow"><div class="setlbl">' + tr('sound') + '</div><div class="opts">' + optBtn('sound', '1', tr('on'), soundOn) + optBtn('sound', '0', tr('off'), !soundOn) + '</div></div>';
+    } else if (sec === 'ui') {
+      var U = [['portal', 'البوابات', 'Portals'], ['bento', 'الشبكة الذهبية', 'Golden grid'], ['hive', 'خلية النحل', 'Hive'], ['orbit', 'الكواكب', 'Planets'], ['blade', 'الشفرات', 'Blades'], ['classic', 'الكلاسيكي', 'Classic']];
+      p = '<div class="setrow"><div class="setlbl">' + tr('secUi') + '</div><div class="opts">';
+      for (i = 0; i < U.length; i++) p += optBtn('ui', U[i][0], U[i][LANG === 'ar' ? 1 : 2], curUi() === U[i][0]);
+      p += '</div></div>';
     } else if (sec === 'themes') {
       var curTh = store(K.theme) || 'default';
       p = '<div class="setrow"><div class="setlbl">' + tr('themeChoose') + '</div><div class="theme-grid">';
@@ -3477,8 +3482,11 @@ var qrcode = function() {
     }
     $('setPanel').innerHTML = p;
   }
+  function curUi() { return store('elhana.ui') || 'portal'; }
+  function applyUi() { document.body.setAttribute('data-ui', curUi()); }
   function applySetting(key, val) {
-    if (key === 'lang') { LANG = val; store(K.lang, LANG); applyLang(); }
+    if (key === 'ui') { store('elhana.ui', val); applyUi(); }
+    else if (key === 'lang') { LANG = val; store(K.lang, LANG); applyLang(); }
     else if (key === 'sound') { soundOn = val === '1'; store(K.snd, soundOn); if (soundOn) tick(); }
     else if (key === 'h24') { store(K.h24, val === '1'); updSpeed(); }
     else if (key === 'sbshow') { store(K.sbshow, val === '1'); applySpeedbar(); }
@@ -3526,7 +3534,7 @@ var qrcode = function() {
 
   /* ---------- التحديث من بعيد (مخفي ومشفر) ---------- */
   var _U2 = atob('aHR0cHM6Ly9hbGlmYXRoeTIuZ2l0aHViLmlvL2VsaGFuYQ==');
-  var APP_VER = '2.4.0';
+  var APP_VER = '2.5.2';
   var updStateMsg = '';
   function setUpdMsg(t) { updStateMsg = t || ''; var e = $('updMsg'); if (e) e.textContent = updStateMsg; }
   function cmpVer(a, b) {
@@ -3834,11 +3842,18 @@ var qrcode = function() {
     d.classList.remove('closing');
     if (exitFocus && exitFocus.focus) exitFocus.focus();
   }
+  var exiting = false, homeBridge = null;
   function exitApp() {
+    exiting = true;
     try { if (window.tizen && tizen.application) { tizen.application.getCurrentApplication().exit(); return; } } catch (e) {}
-    try { if (window.PalmSystem && PalmSystem.platformBack) { PalmSystem.platformBack(); return; } } catch (e) {}
-    try { if (window.webOS && webOS.platformBack) { webOS.platformBack(); return; } } catch (e) {}
-    window.close();
+    // LG: open the TV home (apps bar), then close the app
+    try {
+      if (window.PalmServiceBridge) {
+        homeBridge = new PalmServiceBridge(); homeBridge.onservicecallback = function () {};
+        homeBridge.call('luna://com.webos.applicationManager/launch', '{"id":"com.webos.app.home"}');
+      }
+    } catch (e) {}
+    setTimeout(function () { try { window.close(); } catch (e) {} }, 600);
   }
 
 
@@ -3963,8 +3978,10 @@ var qrcode = function() {
     }
     showExit();
   }
+  applyUi();
   try { history.pushState({ s: 1 }, ''); } catch (e) {}
   window.addEventListener('popstate', function () {
+    if (exiting) return;
     try { history.pushState({ s: 1 }, ''); } catch (e) {}
     if (Date.now() - lastBack > 600) goBack();
   });
@@ -4028,6 +4045,7 @@ var qrcode = function() {
     if (c.contains('pb')) pbAction(t.getAttribute('data-act'), t);
     else if (c.contains('pm')) { var mi = menu.items[+t.getAttribute('data-i')]; closeMenu(false); if (mi && mi.run) mi.run(); }
     else if (c.contains('cat')) { $('search').value = ''; openCat(t.getAttribute('data-id'), true); }
+    else if (t.id === 'btnHome') showHome();
     else if (c.contains('tab')) setType(t.getAttribute('data-type'), false);
     else if (c.contains('tile')) enterSection(t.getAttribute('data-type'));
     else if (c.contains('more')) renderMore();
@@ -4071,7 +4089,6 @@ var qrcode = function() {
     else if (t.id === 'btnUpdReset') resetUpdate();
     else if (t.id === 'btnSettings') showSettings();
     else if (t.id === 'btnLogout2') showAccounts();
-    else if (t.id === 'btnHome') showHome();
     else if (t.id === 'btnCats') { toggleCats(); var g = $('grid').querySelector('.f'); if (g && $('main').classList.contains('nocats')) g.focus(); }
     else if (t.id === 'btnExitYes') exitApp();
     else if (t.id === 'btnExitNo') hideExit();

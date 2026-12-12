@@ -367,3 +367,15 @@ header{height:108px;display:flex;align-items:center;justify-content:space-betwee
 .phone-status.bad{color:#ff8a8a}
 .phone-secure{color:#8a96b8;font-size:21px;margin-top:10px}
 .bg-warn{color:#ffb4a0;font-size:21px;line-height:1.5;text-align:center;margin-top:14px;padding:10px 16px;background:rgba(255,120,80,.1);border:1px solid rgba(255,120,80,.3);border-radius:14px}
+
+/* 2.4.0: speed, bigger artwork, bottom hint */
+*{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+.f,.tile,.item{transition:none !important}
+.f:focus,.tile:focus,.cat.on{box-shadow:none !important}
+.tile svg{filter:none}
+.posters .item{height:430px;width:calc(20% - 22px)}
+.nocats .posters .item{height:440px;width:calc(16.666% - 22px)}
+.rows .item{height:144px}
+.rows .img{width:176px;height:144px}
+.body{height:904px}
+#favhint{position:fixed;left:0;right:0;bottom:10px;text-align:center;color:#cfd8f5}

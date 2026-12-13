@@ -2728,6 +2728,7 @@ var qrcode = function() {
     return '⛈️';
   }
   function fetchWeatherByCoords(lat, lon, cityLabel) {
+    vipLoc = [lat, lon];
     xhr('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current_weather=true', 10000).then(function (w) {
       if (w && w.current_weather) {
         weatherData.temp = Math.round(w.current_weather.temperature);
@@ -2776,7 +2777,7 @@ var qrcode = function() {
     updHomeWidget();
   }
   function showHome() {
-    busy(false); showScreen('home'); showHomeInfo();
+    busy(false); vipBack = false; showScreen('home'); showHomeInfo(); vipRender();
     var tiles = document.querySelectorAll('.tile'), want = tiles[0];
     for (var i = 0; i < tiles.length; i++) if (tiles[i].getAttribute('data-type') === state.type) want = tiles[i];
     want.focus();
@@ -2853,7 +2854,10 @@ var qrcode = function() {
       for (var k = 0; k < cats.length; k++)
         h2 += '<button class="f cat" data-id="' + esc(cats[k].category_id) + '">' + esc(cats[k].category_name) + '</button>';
       $('cats').innerHTML = h2;
-      if (cats.length) openCat(String(cats[0].category_id), focus);
+      if (cats.length) {
+        var want = vipCat && cats.filter(function (c) { return vipCat.test(c.category_name); })[0]; vipCat = null;
+        openCat(String((want || cats[0]).category_id), focus);
+      }
     }).catch(function (e) { busy(false); $('cats').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; });
   }
   function loadCats(t) {
@@ -3154,6 +3158,7 @@ var qrcode = function() {
   }
   function onItem(i) {
     var ty = itType(), s = state.list[i];
+    vipPush(ty, s);
     if (ty !== 'live') { openDetail(ty, s, i); return; }
     var pk = progItemKey(ty, s); setWatchPct(pk, 100);
     startPlay(liveUrlFor(s), s.name, true, state.list, i); play.progKey = pk;
@@ -3408,6 +3413,8 @@ var qrcode = function() {
   var SEC_ICONS = { general: 'M4 7h16M4 12h16M4 17h16', ui: 'M4 4h7v16H4zM15 4h5v7h-5zM15 15h5v5h-5z',  themes: 'M12 3a9 9 0 1 0 0 18c3 0 1-4 4-4h2c4 0 3-14-6-14z', time: 'M12 3a9 9 0 1 0 .1 0M12 7v5l4 2', speedbar: 'M4 19V11M10 19V5M16 19v-6M21 19V8', speedtest: 'M4 17a8 8 0 1 1 16 0M12 17l4-6', subinfo: 'M3 6h18v12H3zM3 10h18', devinfo: 'M3 5h18v11H3zM8 20h8', contact: 'M4 5h16v14H4zM4 6l8 7 8-7', about: 'M12 3a9 9 0 1 0 .1 0M12 11v6M12 7v.5', update: 'M20 12a8 8 0 1 1-3-6M18 2v5h-5', cleardata: 'M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13' };
   function secIcon(id) { return '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + SEC_ICONS[id] + '"/></svg>'; }
   var LOG = [
+    ['2.9.0', 'واجهة ثالثة: VIP دوري الأبطال', 'Third home: VIP Champions'],
+    ['2.8.0', 'واجهة EL HANA VIP: ماتشات ومواقيت صلاة وراديو وأطفال', 'EL HANA VIP home: matches, prayer times, radio, kids'],
     ['2.7.1', 'إصلاح ظهور الشاشة بدون تنسيق وتسريع المظهر', 'Fixed unstyled screen, faster appearance page'],
     ['2.7.0', 'دمج المظهر والواجهة، ضبط أبعاد الخلفية، القنوات قائمة، شبكة أكبر', 'Merged appearance, background fit, channel list, bigger grid'],
     ['2.6.0', 'واجهتا الهولوجرام والشبكة الذهبية وشكل جديد للإعدادات', 'Hologram and golden grid, new settings look'],
@@ -3449,7 +3456,7 @@ var qrcode = function() {
       p = '<div class="setrow"><div class="setlbl">' + tr('language') + '</div><div class="opts">' + optBtn('lang', 'ar', 'العربية', LANG === 'ar') + optBtn('lang', 'en', 'English', LANG === 'en') + '</div></div>' +
         '<div class="setrow"><div class="setlbl">' + tr('sound') + '</div><div class="opts">' + optBtn('sound', '1', tr('on'), soundOn) + optBtn('sound', '0', tr('off'), !soundOn) + '</div></div>';
     } else if (sec === 'ui') {
-      var U = [['portal', 'هولوجرام المستقبل', 'Hologram'], ['bento', 'الشبكة الذهبية', 'Golden grid'], ['hive', 'خلية النحل', 'Hive'], ['orbit', 'الكواكب', 'Planets'], ['blade', 'الشفرات', 'Blades'], ['classic', 'الكلاسيكي', 'Classic']];
+      var U = [['portal', 'هولوجرام المستقبل', 'Hologram'], ['bento', 'الشبكة الذهبية', 'Golden grid'], ['hive', 'خلية النحل', 'Hive'], ['orbit', 'الكواكب', 'Planets'], ['blade', 'الشفرات', 'Blades'], ['classic', 'الكلاسيكي', 'Classic'], ['vip', 'EL HANA VIP', 'EL HANA VIP'], ['pro', 'VIP دوري الأبطال', 'VIP Champions']];
       p = '<div class="setrow"><div class="setlbl">' + tr('secUi') + '</div><div class="opts">';
       for (i = 0; i < U.length; i++) p += optBtn('ui', U[i][0], U[i][LANG === 'ar' ? 1 : 2], curUi() === U[i][0]);
       p += '</div></div>';
@@ -3585,7 +3592,7 @@ var qrcode = function() {
 
   /* ---------- التحديث من بعيد (مخفي ومشفر) ---------- */
   var _U2 = atob('aHR0cHM6Ly9hbGlmYXRoeTIuZ2l0aHViLmlvL2VsaGFuYQ==');
-  var APP_VER = '2.7.1';
+  var APP_VER = '2.9.0';
   var updStateMsg = '';
   function setUpdMsg(t) { updStateMsg = t || ''; var e = $('updMsg'); if (e) e.textContent = updStateMsg; }
   function cmpVer(a, b) {
@@ -3816,6 +3823,7 @@ var qrcode = function() {
     else if (phoneOpen()) root = $('phonedlg');
     else if (bgModalOpen()) root = $('bgdlg');
     else if (exitOpen()) root = $('exitdlg');
+    else if (vipOv()) root = $('vipov');
     else if (menu.open) root = menu.el;
     else if (playerOpen()) root = $('osd');
     else root = $(curScreen() || 'home');
@@ -4011,6 +4019,8 @@ var qrcode = function() {
   function goBack() {
     lastBack = Date.now();
     if (!splashDone) { hideSplash(); return; }
+    if (vipOv()) { vipClose(); return; }
+    if (vipBack && curScreen() === 'detail') { vipBack = false; showHome(); return; }
     if (termsOpen()) return;
     if (phoneOpen()) { closePhone(); return; }
     if (bgModalOpen()) { closeBgModal(); return; }
@@ -4083,6 +4093,115 @@ var qrcode = function() {
     else if (k === 13 && document.activeElement && document.activeElement.id === 'search') doSearch();
   });
 
+  /* ---------- EL HANA VIP home ---------- */
+  var vipCat = null, vipLoc = null, vipBack = false;
+  function vs() { return window.EHV || (window.EHV = { matches: [], radio: [], movies: [], at: 0 }); }
+  function vipOv() { var o = $('vipov'); return !!o && !o.classList.contains('hidden'); }
+  function vbtn(act, html, cls, i) { return '<button class="f ' + cls + '" data-vip="' + act + '"' + (i === undefined ? '' : ' data-n="' + i + '"') + '>' + html + '</button>'; }
+  function vipRecent() { return store('elhana.recent') || []; }
+  function vipPush(ty, s) {
+    var l = vipRecent().filter(function (r) { return r.s.name !== s.name; }); l.unshift({ ty: ty, s: s }); store('elhana.recent', l.slice(0, 5));
+  }
+  function mTime(m) { if (m.state === 'pre') { var d = new Date(m.date); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); } return m.hs + ' - ' + m.as; }
+  function mHtml(m) { return '<span class="vteam"><img src="' + esc(m.hl) + '">' + esc(m.h) + '</span><b>' + mTime(m) + (m.state === 'in' ? ' <i>LIVE</i>' : '') + '</b><span class="vteam"><img src="' + esc(m.al) + '">' + esc(m.a) + '</span><small>' + esc(m.lg) + '</small>'; }
+  function vposter(r, act, i) { var s = r.s || r; return vbtn(act, '<img src="' + esc(s.stream_icon || s.cover || s.logo || '') + '"><span>' + esc(s.name || '') + '</span>', 'vposter', i); }
+  function vipPaint() {
+    var box = $('vip'); if (!box) return;
+    if (curUi() === 'pro') { proPaint(box); return; }
+    var v = vs(), ar = LANG === 'ar', p = v.prayer, i, h, keep = document.activeElement && document.activeElement.getAttribute('data-vip');
+    var names = [['Fajr', 'الفجر'], ['Dhuhr', 'الظهر'], ['Asr', 'العصر'], ['Maghrib', 'المغرب'], ['Isha', 'العشاء']];
+    h = '<div class="vrow vtop">' + vbtn('matches', v.matches[0] ? mHtml(v.matches[0]) : '<b>' + (ar ? 'ماتشات اليوم' : "Today's matches") + '</b>', 'vhero') + '<div class="vpray"><h3>' + (ar ? 'مواقيت الصلاة' : 'Prayer times') + '</h3>';
+    for (i = 0; i < names.length; i++) h += '<div>' + names[i][ar ? 1 : 0] + '<b>' + (p ? p[names[i][0]] : '--:--') + '</b></div>';
+    h += '</div></div><div class="vrow">';
+    var T = [['live', '📡', 'البث المباشر', 'Live TV'], ['movies', '🎬', 'الأفلام', 'Movies'], ['series', '📺', 'المسلسلات', 'Series'], ['matches', '⚽', 'ماتشات اليوم', 'Matches'], ['kids', '🧸', 'قنوات الأطفال', 'Kids'], ['radio', '📻', 'الراديو', 'Radio'], ['fav', '❤', 'المفضلة', 'Favorites']];
+    for (i = 0; i < T.length; i++) h += vbtn(T[i][0], '<em>' + T[i][1] + '</em>' + T[i][ar ? 2 : 3], 'vtile');
+    h += '</div><div class="vrow vlists"><div><h3>' + (ar ? 'شاهدنا مؤخراً' : 'Recently watched') + '</h3>';
+    vipRecent().forEach(function (r, n) { h += vposter(r, 'recent', n); });
+    h += '</div><div><h3>' + (ar ? 'أحدث الأفلام' : 'Latest movies') + '</h3>';
+    v.movies.forEach(function (s, n) { h += vposter(s, 'movie', n); });
+    box.innerHTML = h + '</div></div>';
+    if (keep) { var el = box.querySelector('[data-vip="' + keep + '"]'); if (el) el.focus(); }
+  }
+  function vipLoad() {
+    var v = vs(); if (Date.now() - v.at < 300000) return; v.at = Date.now();
+    var q = vipLoc ? 'timings?latitude=' + vipLoc[0] + '&longitude=' + vipLoc[1] + '&method=5' : 'timingsByCity?city=Cairo&country=Egypt&method=5';
+    xhr('https://api.aladhan.com/v1/' + q, 15000).then(function (r) { v.prayer = r.data.timings; vipPaint(); }).catch(function () {});
+    var all = [];
+    ['egy.1', 'caf.champions', 'uefa.champions', 'eng.1', 'esp.1', 'ita.1', 'ksa.1', 'uefa.europa'].forEach(function (lg) {
+      xhr('https://site.api.espn.com/apis/site/v2/sports/soccer/' + lg + '/scoreboard', 15000).then(function (r) {
+        (r.events || []).forEach(function (e) {
+          var c = e.competitions[0].competitors, H = c[0].homeAway === 'home' ? c[0] : c[1], A = H === c[0] ? c[1] : c[0];
+          all.push({ date: e.date, state: e.status.type.state, h: H.team.displayName, a: A.team.displayName, hl: H.team.logo, al: A.team.logo, hs: H.score, as: A.score, lg: (r.leagues && r.leagues[0] && r.leagues[0].name) || lg });
+        });
+        all.sort(function (x, y) { return (y.state === 'in') - (x.state === 'in') || (x.date > y.date ? 1 : -1); });
+        v.matches = all; vipPaint();
+      }).catch(function () {});
+    });
+    if (cfg && cfg.type === 'xtream') api(ACT.movies.cats).then(function (c) {
+      return api(ACT.movies.list, '&category_id=' + encodeURIComponent(c[0].category_id));
+    }).then(function (l) { v.movies = l.slice().sort(function (a, b) { return b.added - a.added; }).slice(0, 5); vipPaint(); }).catch(function () {});
+  }
+  function txt(id) { var e = $(id); return e ? esc(e.textContent) : ''; }
+  function proPaint(box) {
+    var v = vs(), ar = LANG === 'ar', p = v.prayer, i, h, keep = document.activeElement && document.activeElement.getAttribute('data-vip');
+    var tr2 = function (a, e) { return ar ? a : e; }, m = v.matches[0];
+    h = '<div class="phead"><div class="pbrand"><img src="logo.png"><div>EL HANA<small>IPTV PLAYER</small></div></div><div class="ppray"><b>' + tr2('مواقيت الصلاة', 'Prayer times') + '</b>';
+    [['Fajr', 'الفجر'], ['Dhuhr', 'الظهر'], ['Asr', 'العصر'], ['Maghrib', 'المغرب'], ['Isha', 'العشاء']].forEach(function (n) { h += '<span>' + tr2(n[1], n[0]) + ' <b>' + (p ? p[n[0]] : '--:--') + '</b></span>'; });
+    h += '</div><div class="pacct"><b id="proTime">' + txt('hwTime') + '</b> ' + txt('acctName') + '<small>' + txt('expiry') + '</small></div></div><div class="pnav">';
+    [['home', 'الرئيسية', 'Home'], ['live', 'البث المباشر', 'Live TV'], ['movies', 'الأفلام', 'Movies'], ['series', 'المسلسلات', 'Series'], ['fav', 'المفضلة', 'Favorites'], ['matches', 'جدول المباريات', 'Fixtures'], ['settings', 'الإعدادات', 'Settings'], ['exit', 'خروج', 'Exit']].forEach(function (n) { h += vbtn(n[0], tr2(n[1], n[2]), 'pn' + (n[0] === 'home' ? ' on' : '')); });
+    h += '</div><div class="pbanner">' + (m ? '<div class="pvs">' + mHtml(m) + '</div>' : '<div class="pvs"><b>' + tr2('ماتشات اليوم', "Today's matches") + '</b></div>') + '<div class="pcta">' + (m && m.state === 'in' ? '<i>LIVE</i>' : '') + vbtn('sport', tr2('مشاهدة القنوات الرياضية', 'Sports channels'), 'pwatch') + '</div></div><div class="vrow">';
+    [['live', '📡', 'البث المباشر', 'LIVE TV'], ['movies', '🎬', 'الأفلام', 'MOVIES'], ['series', '📺', 'المسلسلات', 'SERIES'], ['matches', '⚽', 'المباريات اليوم', 'MATCHES'], ['kids', '👑', 'قنوات الأطفال', 'KIDS'], ['radio', '📻', 'الراديو', 'RADIO']].forEach(function (t) { h += vbtn(t[0], '<em>' + t[1] + '</em>' + t[2] + '<small>' + t[3] + '</small>', 'vtile'); });
+    h += '</div><div class="vrow ppanels"><div><h3>' + tr2('شاهدنا مؤخراً', 'Recently watched') + '</h3>';
+    vipRecent().forEach(function (r, n) { h += vposter(r, 'recent', n); });
+    h += '</div><div><h3>' + tr2('أبرز المباريات', 'Top matches') + '</h3>';
+    v.matches.slice(0, 3).forEach(function (x) { h += vbtn('matches', '<img src="' + esc(x.hl) + '"><img src="' + esc(x.al) + '"><span>' + mTime(x) + '</span>', 'vposter pm'); });
+    h += '</div><div><h3>' + tr2('أحدث الأفلام', 'Latest movies') + '</h3>';
+    v.movies.forEach(function (x, n) { h += vposter(x, 'movie', n); });
+    box.innerHTML = h + '</div></div>';
+    if (keep) { var el = box.querySelector('[data-vip="' + keep + '"]'); if (el) el.focus(); }
+  }
+  setInterval(function () { var e = $('proTime'); if (e) e.textContent = $('hwTime').textContent; }, 10000);
+  function vipRender() {
+    if (curUi() !== 'vip' && curUi() !== 'pro') return;
+    if (!$('vip')) { var d = document.createElement('div'); d.id = 'vip'; var hb = $('home').querySelector('.home-bottom'); hb.parentNode.insertBefore(d, hb); }
+    vipPaint(); vipLoad();
+  }
+  var radioEl = null;
+  function radioStop() { if (radioEl) radioEl.pause(); }
+  $('video').addEventListener('play', radioStop);
+  function vipList(kind) {
+    var o = $('vipov');
+    if (!o) { o = document.createElement('div'); o.id = 'vipov'; document.body.appendChild(o); }
+    o.className = '';
+    var v = vs(), h = '<div class="vbox">' + vbtn('close', 'رجوع', 'vline');
+    if (kind === 'radio') { h += vbtn('stop', 'إيقاف الراديو', 'vline'); v.radio.forEach(function (r, n) { h += vbtn('station', esc(r.name), 'vline', n); }); if (!v.radio.length) h += '<p>جاري التحميل…</p>'; }
+    else { v.matches.forEach(function (m) { h += vbtn('noop', mHtml(m), 'vline vmatch'); }); if (!v.matches.length) h += '<p>لا توجد ماتشات متاحة الآن</p>'; }
+    o.innerHTML = h + '</div>'; o.querySelector('.f').focus();
+  }
+  function vipClose() { $('vipov').className = 'hidden'; var f = $('vip').querySelector('.vtile'); if (f) f.focus(); }
+  function vipAct(t) {
+    var a = t.getAttribute('data-vip'), n = +t.getAttribute('data-n'), v = vs();
+    var tile = function (c) { $('home').querySelector('.tiles .t-' + c).click(); };
+    if (a === 'live' || a === 'movies' || a === 'series' || a === 'fav') tile(a);
+    else if (a === 'kids') { vipCat = /kid|child|cartoon|اطفال|أطفال|كرتون/i; tile('live'); }
+    else if (a === 'matches') vipList('matches');
+    else if (a === 'sport') { vipCat = /sport|bein|ssc|رياض/i; tile('live'); }
+    else if (a === 'settings') $('btnSettings').click();
+    else if (a === 'exit') $('btnHomeExit').click();
+    else if (a === 'close') vipClose();
+    else if (a === 'stop') radioStop();
+    else if (a === 'station') { if (!radioEl) radioEl = new Audio(); radioEl.src = v.radio[n].url_resolved; radioEl.play(); }
+    else if (a === 'radio') {
+      vipList('radio');
+      if (!v.radio.length) xhr('https://de1.api.radio-browser.info/json/stations/bycountry/egypt?hidebroken=true&order=clickcount&reverse=true&limit=30', 15000).then(function (r) { v.radio = r; if (vipOv()) vipList('radio'); }).catch(function () {});
+    } else if (a === 'movie') { vipBack = true; openDetail('movies', v.movies[n], n); }
+    else if (a === 'recent') {
+      var r = vipRecent()[n];
+      if (r.ty === 'live') startPlay(liveUrlFor(r.s), r.s.name, true, [r.s], 0);
+      else { vipBack = true; openDetail(r.ty, r.s, 0); }
+    }
+  }
+
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (t.classList && t.classList.contains('heart')) {
@@ -4092,6 +4211,7 @@ var qrcode = function() {
     }
     while (t && t !== document && !(t.classList && t.classList.contains('f'))) t = t.parentNode;
     if (!t || t === document) return;
+    if (t.hasAttribute('data-vip')) { vipAct(t); return; }
     var c = t.classList;
     if (c.contains('pb')) pbAction(t.getAttribute('data-act'), t);
     else if (c.contains('pm')) { var mi = menu.items[+t.getAttribute('data-i')]; closeMenu(false); if (mi && mi.run) mi.run(); }

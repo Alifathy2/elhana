@@ -478,3 +478,53 @@ body[data-ui=bento] .tile:nth-child(1) span{font-size:96px}
 /* 2.7.1: lighter settings */
 .sec:focus,.opt:focus,.theme-btn:focus{transform:none !important}
 .setpanel{will-change:scroll-position}
+
+/* 2.8.0 VIP */
+#vip{display:none;padding:0 56px}
+body[data-ui=vip] #vip{display:block}
+body[data-ui=vip] .tiles{display:none}
+body[data-ui=vip] #home{background:#0b101d}
+#vip .vrow{display:flex;margin-bottom:22px}
+#vip h3{font-size:26px;margin-bottom:10px;width:100%}
+.vhero,.vpray,.vtile,.vposter,.vline{font-family:inherit;color:#fff;background:#172036;border:3px solid transparent;border-radius:20px}
+.vhero{flex:1;height:240px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;font-size:34px;background:linear-gradient(120deg,#0a1a55,#123a8f)}
+.vhero b,.vline b{margin:0 30px;font-size:44px}
+.vteam{display:flex;align-items:center}.vteam img{width:70px;height:70px;margin:0 12px}
+.vhero small{width:100%;font-size:22px;color:#b9c6ee}
+.vmatch i,.vhero i{font-style:normal;font-size:20px;background:#d61f2c;border-radius:8px;padding:2px 10px}
+.vpray{width:600px;margin:0 22px 0 0;padding:20px;display:flex;flex-wrap:wrap;align-content:center;text-align:center}
+.vpray div{width:20%;font-size:24px;color:#b9c6ee}.vpray b{display:block;font-size:30px;color:#fff}
+.vtile{flex:1;height:170px;margin:0 8px;font-size:28px;font-weight:700}.vtile em{display:block;font-style:normal;font-size:60px}
+.vlists>div{width:50%;display:flex;flex-wrap:wrap;align-content:flex-start;height:290px;overflow:hidden}
+.vposter{width:165px;height:240px;margin:0 6px;overflow:hidden;font-size:18px}.vposter img{width:100%;height:185px;object-fit:cover}.vposter span{display:block;white-space:nowrap;overflow:hidden}
+.vhero:focus,.vtile:focus,.vposter:focus,.vline:focus{outline:none;border-color:#4fd6c8;background:#1f3b57}
+#vipov{position:fixed;left:0;top:0;right:0;bottom:0;z-index:40;background:rgba(5,8,18,.96);overflow-y:auto;padding:60px 0}
+#vipov.hidden{display:none}
+.vbox{width:1200px;margin:0 auto;text-align:center}
+.vline{display:block;width:100%;padding:18px;margin-bottom:10px;font-size:28px}
+.vmatch{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}.vmatch small{width:100%;color:#9fb0dd}
+
+/* 2.9.0 VIP Champions */
+body[data-ui=pro] #vip{display:block;padding:14px 56px 0}
+body[data-ui=pro] .tiles,body[data-ui=pro] .home-top{display:none}
+body[data-ui=pro] #home{background:#08141f}
+.phead,.pnav,.pbanner,.pbrand,.pcta{display:flex;align-items:center}
+.phead{justify-content:space-between;margin-bottom:10px}
+.pbrand{font-size:36px;font-weight:800;color:#56d6e6;direction:ltr}.pbrand img{width:80px;margin-right:14px}.pbrand small{display:block;font-size:18px;color:#e0b95b}
+.ppray{padding:14px 22px;border-radius:18px;background:#11263a;border:2px solid #25506a;font-size:22px}.ppray span{margin:0 14px}
+.pacct{font-size:28px;color:#e0b95b}.pacct small{display:block;font-size:20px;color:#7fe0a0}
+.pnav{margin-bottom:12px}.pn{font-family:inherit;font-size:25px;color:#cfe8f2;background:transparent;border:3px solid transparent;border-radius:14px;padding:8px 20px}
+.pn.on{border-bottom-color:#56d6e6}.pn:focus,.pwatch:focus{outline:none;background:#56d6e6;color:#04121c}
+.pbanner{justify-content:space-between;height:220px;margin-bottom:18px;padding:0 50px;border-radius:24px;border:2px solid #25506a;background:linear-gradient(100deg,#2a1270,#0b2a6b 45%,#0c4a3a)}
+.pvs{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;font-size:36px;width:1100px}.pvs b{margin:0 30px;font-size:52px}.pvs small{width:100%;text-align:center;color:#a9c6e8;font-size:22px}
+.pcta i{font-style:normal;background:#d61f2c;border-radius:8px;padding:4px 12px;margin:0 18px}
+.pwatch{font-family:inherit;font-size:28px;font-weight:700;padding:18px 30px;border-radius:16px;border:3px solid #56d6e6;background:#12384c;color:#fff}
+body[data-ui=pro] .vtile{background:#11263a;height:178px;border-color:#25506a}body[data-ui=pro] .vtile small{display:block;font-size:18px;color:#8fb3c7}
+body[data-ui=pro] .vtile:focus,body[data-ui=pro] .vposter:focus{border-color:#56d6e6;background:#17425a}
+.ppanels>div{width:33.333%;height:270px;overflow:hidden;margin:0 8px;padding:12px;border-radius:20px;background:#0f2234;display:flex;flex-wrap:wrap;align-content:flex-start}
+.ppanels .vposter{width:104px;height:190px;margin:0 4px;font-size:15px}.ppanels .vposter img{height:145px}
+.ppanels .vposter.pm{width:172px}.ppanels .pm img{width:66px;height:66px;margin:20px 4px 0;object-fit:contain}.ppanels .pm span{font-size:28px;margin-top:20px}
+body[data-ui=pro] .home-bottom .btn{padding-top:8px;padding-bottom:8px;font-size:22px}
+.pvs i{font-style:normal;font-size:22px;background:#d61f2c;border-radius:8px;padding:2px 10px}
+.pcta i{display:none}
+.ppanels .vposter.pm{width:200px;padding:0}.ppanels .vposter.pm img{display:inline-block;width:60px;height:60px;margin:24px 6px 0;vertical-align:top}.ppanels .pm span{display:block}

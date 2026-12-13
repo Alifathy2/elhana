@@ -2616,6 +2616,18 @@ var qrcode = function() {
   }
   THEMES.push({ id: 'redwhite', name: 'thRed', bg: '#3a0208', bg1: '#8e0712', bg2: '#2a0106', card: 'rgba(255,255,255,.08)', ac: '#e30613', ac2: '#ffffff', img: '' },
     { id: 'whitered', name: 'thWhite', bg: '#2b2f3a', bg1: '#dfe3ea', bg2: '#8a0f1c', card: 'rgba(255,255,255,.1)', ac: '#d0021b', ac2: '#ffffff', img: '' });
+  /* Samsung: if the page shows up without its stylesheet, put it back */
+  function cssOk() { var h = document.querySelector('.hidden'); return !h || window.getComputedStyle(h).display === 'none'; }
+  function healCss() {
+    if (cssOk()) return;
+    try {
+      var o = JSON.parse(localStorage.getItem('elhana.ota'));
+      if (o && o.css) { var st = document.createElement('style'); st.textContent = o.css; document.head.appendChild(st); }
+    } catch (e) {}
+    if (!cssOk()) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'style.css'; document.head.appendChild(l); }
+  }
+  healCss(); [1000, 3000, 8000].forEach(function (ms) { setTimeout(healCss, ms); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) healCss(); });
   function applyTheme(id) {
     if (id) store(K.theme, id);
     var th = currentThemeObj();
@@ -2966,7 +2978,7 @@ var qrcode = function() {
     if (!cfg || cfg.type !== 'xtream') return;
     var key = K.seen + '.' + acctKey(cfg), last = store(key), now = Math.floor(Date.now() / 1000);
     if (!last) { store(key, now); return; }
-    if (now - last < 6 * 3600) return;
+    if (now - last < 24 * 3600) return;
     var mv = { n: 0, names: [] }, sr = { n: 0, names: [] }, c = cfg;
     api('get_vod_streams', '', 120000).then(function (v) {
       scanNew(v, last, mv);
@@ -3396,6 +3408,7 @@ var qrcode = function() {
   var SEC_ICONS = { general: 'M4 7h16M4 12h16M4 17h16', ui: 'M4 4h7v16H4zM15 4h5v7h-5zM15 15h5v5h-5z',  themes: 'M12 3a9 9 0 1 0 0 18c3 0 1-4 4-4h2c4 0 3-14-6-14z', time: 'M12 3a9 9 0 1 0 .1 0M12 7v5l4 2', speedbar: 'M4 19V11M10 19V5M16 19v-6M21 19V8', speedtest: 'M4 17a8 8 0 1 1 16 0M12 17l4-6', subinfo: 'M3 6h18v12H3zM3 10h18', devinfo: 'M3 5h18v11H3zM8 20h8', contact: 'M4 5h16v14H4zM4 6l8 7 8-7', about: 'M12 3a9 9 0 1 0 .1 0M12 11v6M12 7v.5', update: 'M20 12a8 8 0 1 1-3-6M18 2v5h-5', cleardata: 'M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13' };
   function secIcon(id) { return '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + SEC_ICONS[id] + '"/></svg>'; }
   var LOG = [
+    ['2.7.1', 'إصلاح ظهور الشاشة بدون تنسيق وتسريع المظهر', 'Fixed unstyled screen, faster appearance page'],
     ['2.7.0', 'دمج المظهر والواجهة، ضبط أبعاد الخلفية، القنوات قائمة، شبكة أكبر', 'Merged appearance, background fit, channel list, bigger grid'],
     ['2.6.0', 'واجهتا الهولوجرام والشبكة الذهبية وشكل جديد للإعدادات', 'Hologram and golden grid, new settings look'],
     ['2.5.2', 'إصلاح الخروج وزر الرئيسية وأشكال للواجهة', 'Exit and Home fixes, home styles'],
@@ -3445,7 +3458,7 @@ var qrcode = function() {
       p = '<div class="setrow"><div class="setlbl">' + tr('themeChoose') + '</div><div class="theme-grid">';
       for (i = 0; i < THEMES.length; i++) {
         var th = THEMES[i];
-        var bgStyle = th.img ? ('background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.78)),url(\'' + th.img + '\');') : ('background:linear-gradient(135deg,' + th.bg1 + ',' + th.ac + ');');
+        var bgStyle = th.img ? ('background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.78)),url(\'' + th.img.replace('w=1600', 'w=360').replace('width=1600', 'width=360') + '\');') : ('background:linear-gradient(135deg,' + th.bg1 + ',' + th.ac + ');');
         p += '<button class="f theme-btn' + (th.id === curTh ? ' on' : '') + '" data-theme="' + th.id + '" style="' + bgStyle + '">' + esc(tr(th.name)) + '</button>';
       }
       p += '</div></div><div class="setrow"><div class="opts"><button class="f btn small" id="btnSetBgPick">' + tr('changeBgBtn') + '</button><button class="f btn small" id="btnSetBgReset" style="margin:0 14px">' + tr('bgResetBtn') + '</button></div></div>';
@@ -3572,7 +3585,7 @@ var qrcode = function() {
 
   /* ---------- التحديث من بعيد (مخفي ومشفر) ---------- */
   var _U2 = atob('aHR0cHM6Ly9hbGlmYXRoeTIuZ2l0aHViLmlvL2VsaGFuYQ==');
-  var APP_VER = '2.7.0';
+  var APP_VER = '2.7.1';
   var updStateMsg = '';
   function setUpdMsg(t) { updStateMsg = t || ''; var e = $('updMsg'); if (e) e.textContent = updStateMsg; }
   function cmpVer(a, b) {
@@ -3782,7 +3795,7 @@ var qrcode = function() {
     } else { sp.t = 0; sp.b = 0; }
     $('spDown').innerHTML = '&#9660; ' + txt;
     $('spUp').innerHTML = '&#9650; ' + (sp.up != null ? sp.up.toFixed(1) + ' Mbps' : '—');
-    if (cfg && cfg.type === 'xtream' && !sp.probing && Date.now() - sp.upT > 30000) probeUp();
+    
   }
   function probeUp() {
     sp.probing = true; sp.upT = Date.now();

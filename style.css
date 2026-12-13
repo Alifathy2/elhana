@@ -474,3 +474,7 @@ body[data-ui=bento] .tile:nth-child(1) span{font-size:96px}
 .subtabs{display:flex;margin-bottom:18px}.subtabs .sec{width:auto;margin:0 0 0 16px;border-color:rgba(56,242,255,.4)}
 #grid.rows .item,.rows .item,.nocats .rows .item{width:calc(100% - 22px);height:104px}
 .rows .img{width:150px;height:104px}
+
+/* 2.7.1: lighter settings */
+.sec:focus,.opt:focus,.theme-btn:focus{transform:none !important}
+.setpanel{will-change:scroll-position}

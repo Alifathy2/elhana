@@ -2400,15 +2400,27 @@ var qrcode = function() {
   }
 
   /* ---------- شبكة ---------- */
-  function xhr(url, timeout, asText) {
+  function xhr(url, timeout, asText, _retried) {
     return new Promise(function (resolve, reject) {
       var x = new XMLHttpRequest();
       x.open('GET', url, true);
       x.timeout = timeout || 45000;
+      try { x.setRequestHeader('Accept', asText ? 'text/plain,*/*' : 'application/json,text/plain,*/*'); } catch (e) {}
       x.onload = function () {
         if (x.status >= 200 && x.status < 300) {
           if (asText) { resolve({ text: x.responseText, url: x.responseURL || url }); return; }
           try { resolve(JSON.parse(x.responseText)); } catch (e) { reject(new Error(tr('badjson'))); }
+        } else if (x.status === 403 && !_retried && window.fetch) {
+          fetch(url, { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store' })
+            .then(function (res) {
+              if (!res.ok) throw new Error(tr('srvErr') + res.status + ')');
+              return res.text();
+            })
+            .then(function (txt) {
+              if (asText) { resolve({ text: txt, url: url }); return; }
+              try { resolve(JSON.parse(txt)); } catch (e) { reject(new Error(tr('badjson'))); }
+            })
+            .catch(function () { reject(new Error(tr('srvErr') + x.status + ')')); });
         } else reject(new Error(tr('srvErr') + x.status + ')'));
       };
       x.onerror = function () { reject(new Error(tr('connErr'))); };
@@ -2450,8 +2462,9 @@ var qrcode = function() {
   function parseServer(raw) {
     raw = (raw || '').trim(); if (!raw) return null;
     if (!/^https?:\/\//i.test(raw)) raw = 'http://' + raw;
-    var m = raw.match(/^(https?:\/\/[^\/?#]+)/i);
-    var out = { host: m ? m[1] : raw.replace(/\/+$/, '') };
+    var cleanBase = raw.split(/[?#]/)[0].replace(/\/(player_api\.php|get\.php|xmltv\.php|panel_api\.php)$/i, '').replace(/\/+$/, '');
+    var m = cleanBase.match(/^(https?:\/\/[^\/?#]+(?:\/[^\/?#]+)*)/i);
+    var out = { host: m ? m[1] : cleanBase };
     var u = raw.match(/[?&]username=([^&#]+)/i), p = raw.match(/[?&]password=([^&#]+)/i);
     if (u) out.user = decodeURIComponent(u[1]);
     if (p) out.pass = decodeURIComponent(p[1]);
@@ -3593,7 +3606,7 @@ var qrcode = function() {
 
   /* ---------- التحديث من بعيد (مخفي ومشفر) ---------- */
   var _U2 = atob('aHR0cHM6Ly9hbGlmYXRoeTIuZ2l0aHViLmlvL2VsaGFuYQ==');
-  var APP_VER = '3.0.0';
+  var APP_VER = '3.0.1';
   var updStateMsg = '';
   function setUpdMsg(t) { updStateMsg = t || ''; var e = $('updMsg'); if (e) e.textContent = updStateMsg; }
   function cmpVer(a, b) {

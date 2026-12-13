@@ -2337,7 +2337,7 @@ var qrcode = function() {
       expires: 'ينتهي الاشتراك: ', live: 'البث المباشر', movies: 'الأفلام', series: 'المسلسلات', favorites: 'المفضلة', settings: 'الإعدادات', switchAcct: 'تغيير الحساب',
       home: 'الرئيسية', search_ph: 'بحث داخل القسم', hideCats: 'إخفاء الأقسام', showCats: 'إظهار الأقسام', noCats: 'لا توجد أقسام', noContent: 'لا يوجد محتوى',
       searchRes: 'نتائج البحث: ', more: 'عرض المزيد', newb: 'جديد', season: 'الموسم', episode: 'الحلقة', episodes: 'حلقات', noEps: 'لا توجد حلقات', loading: 'جاري التحميل…',
-      noFav: 'لا يوجد شيء في المفضلة بعد', favAdd: 'إضافة للمفضلة', favRemove: 'إزالة من المفضلة', favHint: 'الزر الأحمر في الريموت = إضافة / إزالة من المفضلة', allLbl: 'الكل', secUi: 'الواجهة',
+      noFav: 'لا يوجد شيء في المفضلة بعد', favAdd: 'إضافة للمفضلة', favRemove: 'إزالة من المفضلة', favHint: 'الزر الأحمر في الريموت = إضافة / إزالة من المفضلة', allLbl: 'الكل', thRed: 'أحمر وأبيض', thWhite: 'أبيض وأحمر', secUi: 'الواجهة',
       play: 'تشغيل', noPlot: 'لا توجد تفاصيل متاحة', nowLbl: 'الآن: ', nextLbl: 'التالي: ', dirLbl: 'المخرج: ', castLbl: 'الممثلون: ', minShort: 'د',
       newOnSrv: 'جديد على السيرفر: ', movie1: 'فيلم', movieN: 'فيلم', series1: 'مسلسل', seriesN: 'مسلسل', and: 'و',
       resume: 'استكمال من ', buffering: 'جاري التحميل…', cantPlay: 'تعذر تشغيل هذا المحتوى', liveLbl: 'بث مباشر',
@@ -2363,7 +2363,7 @@ var qrcode = function() {
       expires: 'Expires: ', live: 'Live TV', movies: 'Movies', series: 'Series', favorites: 'Favorites', settings: 'Settings', switchAcct: 'Switch account',
       home: 'Home', search_ph: 'Search in this section', hideCats: 'Hide categories', showCats: 'Show categories', noCats: 'No categories', noContent: 'No content',
       searchRes: 'Search results: ', more: 'Show more', newb: 'NEW', season: 'Season', episode: 'Episode', episodes: 'episodes', noEps: 'No episodes', loading: 'Loading…',
-      noFav: 'Nothing in favorites yet', favAdd: 'Add to favorites', favRemove: 'Remove from favorites', favHint: 'Red remote button = add / remove favorite', allLbl: 'All', secUi: 'Interface',
+      noFav: 'Nothing in favorites yet', favAdd: 'Add to favorites', favRemove: 'Remove from favorites', favHint: 'Red remote button = add / remove favorite', allLbl: 'All', thRed: 'Red and white', thWhite: 'White and red', secUi: 'Interface',
       play: 'Play', noPlot: 'No details available', nowLbl: 'Now: ', nextLbl: 'Next: ', dirLbl: 'Director: ', castLbl: 'Cast: ', minShort: 'min',
       newOnSrv: 'New on your server: ', movie1: 'movie', movieN: 'movies', series1: 'series', seriesN: 'series', and: 'and',
       resume: 'Resuming from ', buffering: 'Loading…', cantPlay: 'Unable to play this content', liveLbl: 'LIVE',
@@ -2614,6 +2614,8 @@ var qrcode = function() {
     for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === tid) return THEMES[i];
     return THEMES[0];
   }
+  THEMES.push({ id: 'redwhite', name: 'thRed', bg: '#3a0208', bg1: '#8e0712', bg2: '#2a0106', card: 'rgba(255,255,255,.08)', ac: '#e30613', ac2: '#ffffff', img: '' },
+    { id: 'whitered', name: 'thWhite', bg: '#2b2f3a', bg1: '#dfe3ea', bg2: '#8a0f1c', card: 'rgba(255,255,255,.1)', ac: '#d0021b', ac2: '#ffffff', img: '' });
   function applyTheme(id) {
     if (id) store(K.theme, id);
     var th = currentThemeObj();
@@ -2621,6 +2623,7 @@ var qrcode = function() {
     r.setProperty('--bg', th.bg); r.setProperty('--bg1', th.bg1); r.setProperty('--bg2', th.bg2);
     r.setProperty('--card', th.card); r.setProperty('--ac', th.ac); r.setProperty('--ac2', th.ac2);
     applyCustomBg();
+    applyFit();
   }
   function applyCustomBg() {
     var customBg = null;
@@ -3390,16 +3393,50 @@ var qrcode = function() {
   function applySbSize() {
     document.documentElement.style.setProperty('--sb-size', sbSizeVal());
   }
+  var SEC_ICONS = { general: 'M4 7h16M4 12h16M4 17h16', ui: 'M4 4h7v16H4zM15 4h5v7h-5zM15 15h5v5h-5z',  themes: 'M12 3a9 9 0 1 0 0 18c3 0 1-4 4-4h2c4 0 3-14-6-14z', time: 'M12 3a9 9 0 1 0 .1 0M12 7v5l4 2', speedbar: 'M4 19V11M10 19V5M16 19v-6M21 19V8', speedtest: 'M4 17a8 8 0 1 1 16 0M12 17l4-6', subinfo: 'M3 6h18v12H3zM3 10h18', devinfo: 'M3 5h18v11H3zM8 20h8', contact: 'M4 5h16v14H4zM4 6l8 7 8-7', about: 'M12 3a9 9 0 1 0 .1 0M12 11v6M12 7v.5', update: 'M20 12a8 8 0 1 1-3-6M18 2v5h-5', cleardata: 'M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13' };
+  function secIcon(id) { return '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + SEC_ICONS[id] + '"/></svg>'; }
+  var LOG = [
+    ['2.7.0', 'دمج المظهر والواجهة، ضبط أبعاد الخلفية، القنوات قائمة، شبكة أكبر', 'Merged appearance, background fit, channel list, bigger grid'],
+    ['2.6.0', 'واجهتا الهولوجرام والشبكة الذهبية وشكل جديد للإعدادات', 'Hologram and golden grid, new settings look'],
+    ['2.5.2', 'إصلاح الخروج وزر الرئيسية وأشكال للواجهة', 'Exit and Home fixes, home styles'],
+    ['2.4.0', 'تنقل أسرع، الزر الأحمر للمفضلة، صور أكبر', 'Faster navigation, red favorite button, bigger art']
+  ];
   function renderSettings(sec) {
+    renderPanel(sec);
+    var panel = $('setPanel'), ar = LANG === 'ar', h = '', i;
+    if (sec === 'ui' || sec === 'themes') {
+      var subs = [['ui', ar ? 'أشكال الواجهة' : 'Layouts'], ['themes', ar ? 'الألوان والخلفية' : 'Colors and background']];
+      for (i = 0; i < 2; i++) h += '<button class="f sec subsec' + (subs[i][0] === sec ? ' on' : '') + '" data-sec="' + subs[i][0] + '">' + subs[i][1] + '</button>';
+      if (sec === 'themes') {
+        var F = [['cover', 'ملء الشاشة', 'Fill'], ['contain', 'الصورة كاملة', 'Fit'], ['stretch', 'تمديد', 'Stretch']];
+        var o = '<div class="setrow"><div class="setlbl">' + (ar ? 'أبعاد صورة الخلفية' : 'Background size') + '</div><div class="opts">';
+        for (i = 0; i < F.length; i++) o += optBtn('fit', F[i][0], F[i][ar ? 1 : 2], curFit() === F[i][0]);
+        panel.insertAdjacentHTML('afterbegin', o + '</div></div>');
+        var nav = $('setSecs').querySelector('[data-sec="ui"]'); if (nav) nav.classList.add('on');
+      }
+      panel.insertAdjacentHTML('afterbegin', '<div class="subtabs">' + h + '</div>');
+    } else if (sec === 'update') {
+      h = '<div class="info-card"><b>' + (ar ? 'سجل التحديثات' : 'Update history') + '</b>';
+      for (i = 0; i < LOG.length; i++) h += '<div><b>' + LOG[i][0] + '</b><br>' + LOG[i][ar ? 1 : 2] + '</div>';
+      panel.insertAdjacentHTML('beforeend', h + '</div>');
+    }
+  }
+  function curFit() { return store('elhana.fit') || 'cover'; }
+  function applyFit() {
+    var st = document.body.style, f = curFit();
+    st.backgroundSize = f === 'stretch' ? '100% 100%' : f;
+    st.backgroundPosition = 'center'; st.backgroundRepeat = 'no-repeat';
+  }
+  function renderPanel(sec) {
     setSec = sec;
-    var secs = [['general', 'secGeneral'], ['ui', 'secUi'], ['themes', 'secThemes'], ['time', 'secTime'], ['speedbar', 'secSpeedbar'], ['speedtest', 'secSpeedtest'], ['subinfo', 'secSubInfo'], ['devinfo', 'secDevInfo'], ['contact', 'secContact'], ['about', 'secAbout'], ['update', 'secUpdate'], ['cleardata', 'secClearData']], h = '', p = '', i;
-    for (i = 0; i < secs.length; i++) h += '<button class="f sec' + (secs[i][0] === sec ? ' on' : '') + '" data-sec="' + secs[i][0] + '">' + tr(secs[i][1]) + '</button>';
+    var secs = [['general', 'secGeneral'], ['ui', 'secUi'], ['time', 'secTime'], ['speedbar', 'secSpeedbar'], ['speedtest', 'secSpeedtest'], ['subinfo', 'secSubInfo'], ['devinfo', 'secDevInfo'], ['contact', 'secContact'], ['about', 'secAbout'], ['update', 'secUpdate'], ['cleardata', 'secClearData']], h = '', p = '', i;
+    for (i = 0; i < secs.length; i++) h += '<button class="f sec' + (secs[i][0] === sec ? ' on' : '') + '" data-sec="' + secs[i][0] + '">' + secIcon(secs[i][0]) + '<span>' + tr(secs[i][1]) + '</span></button>';
     $('setSecs').innerHTML = h;
     if (sec === 'general') {
       p = '<div class="setrow"><div class="setlbl">' + tr('language') + '</div><div class="opts">' + optBtn('lang', 'ar', 'العربية', LANG === 'ar') + optBtn('lang', 'en', 'English', LANG === 'en') + '</div></div>' +
         '<div class="setrow"><div class="setlbl">' + tr('sound') + '</div><div class="opts">' + optBtn('sound', '1', tr('on'), soundOn) + optBtn('sound', '0', tr('off'), !soundOn) + '</div></div>';
     } else if (sec === 'ui') {
-      var U = [['portal', 'البوابات', 'Portals'], ['bento', 'الشبكة الذهبية', 'Golden grid'], ['hive', 'خلية النحل', 'Hive'], ['orbit', 'الكواكب', 'Planets'], ['blade', 'الشفرات', 'Blades'], ['classic', 'الكلاسيكي', 'Classic']];
+      var U = [['portal', 'هولوجرام المستقبل', 'Hologram'], ['bento', 'الشبكة الذهبية', 'Golden grid'], ['hive', 'خلية النحل', 'Hive'], ['orbit', 'الكواكب', 'Planets'], ['blade', 'الشفرات', 'Blades'], ['classic', 'الكلاسيكي', 'Classic']];
       p = '<div class="setrow"><div class="setlbl">' + tr('secUi') + '</div><div class="opts">';
       for (i = 0; i < U.length; i++) p += optBtn('ui', U[i][0], U[i][LANG === 'ar' ? 1 : 2], curUi() === U[i][0]);
       p += '</div></div>';
@@ -3458,8 +3495,8 @@ var qrcode = function() {
       p = '<div class="info-card">' +
         '<div style="margin-bottom:16px;color:#fff;font-weight:700">' + esc(tr('contactTitle')) + '</div>' +
         '<div><b>' + tr('contactDevLbl') + ':</b> El Hana IPTV</div>' +
-        '<div style="direction:ltr;text-align:start"><b>' + tr('contactEmailLbl') + ':</b> alialifathy3@gmail.com</div>' +
-        '<div style="direction:ltr;text-align:start"><b>' + tr('contactPhoneLbl') + ':</b> 01017989801</div>' +
+        '<div style="direction:ltr;text-align:start"><b>' + tr('contactEmailLbl') + ':</b> alifathy320@gmail.com</div>' +
+        '<div style="direction:ltr;text-align:start"><b>' + tr('contactPhoneLbl') + ':</b> 01554770355</div>' +
         '</div>';
     } else if (sec === 'about') {
       p = '<div class="info-card" style="white-space:pre-line">' + esc(tr('aboutText')) + '</div>';
@@ -3482,10 +3519,11 @@ var qrcode = function() {
     }
     $('setPanel').innerHTML = p;
   }
-  function curUi() { return store('elhana.ui') || 'portal'; }
+  function curUi() { return store('elhana.ui') || 'classic'; }
   function applyUi() { document.body.setAttribute('data-ui', curUi()); }
   function applySetting(key, val) {
-    if (key === 'ui') { store('elhana.ui', val); applyUi(); }
+    if (key === 'fit') { store('elhana.fit', val); applyFit(); }
+    else if (key === 'ui') { store('elhana.ui', val); applyUi(); }
     else if (key === 'lang') { LANG = val; store(K.lang, LANG); applyLang(); }
     else if (key === 'sound') { soundOn = val === '1'; store(K.snd, soundOn); if (soundOn) tick(); }
     else if (key === 'h24') { store(K.h24, val === '1'); updSpeed(); }
@@ -3534,7 +3572,7 @@ var qrcode = function() {
 
   /* ---------- التحديث من بعيد (مخفي ومشفر) ---------- */
   var _U2 = atob('aHR0cHM6Ly9hbGlmYXRoeTIuZ2l0aHViLmlvL2VsaGFuYQ==');
-  var APP_VER = '2.5.2';
+  var APP_VER = '2.7.0';
   var updStateMsg = '';
   function setUpdMsg(t) { updStateMsg = t || ''; var e = $('updMsg'); if (e) e.textContent = updStateMsg; }
   function cmpVer(a, b) {
@@ -3935,7 +3973,7 @@ var qrcode = function() {
     ph.topic = 'eh' + hex(rnd(12)); ph.key = rnd(16); ph.busy = false; ph.since = '';
     var link = PHONE_PAGE + '?t=' + ph.topic + '#' + b64u(ph.key);
     if (!drawQr(link)) { setPhoneStatus(tr('phoneErr'), true); return; }
-    $('phoneUrl').textContent = PHONE_PAGE.replace(/^https?:\/\//, '');
+    $('phoneUrl').textContent = '';
     setPhoneStatus(tr('phoneWaiting'));
     phoneSubscribe();
   }

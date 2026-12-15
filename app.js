@@ -3633,7 +3633,7 @@ var qrcode = function() {
     return 0;
   }
   /* EH-VERIFY-BEGIN  (توقيع التحديثات: ECDSA P-256 / SHA-256) */
-  var EH_PUB = 'REPLACE_WITH_PUBLIC_KEY';
+  var EH_PUB = 'BH/6rTO6GSw0NFXgOLXxube2L77Na3olgwylxIEgUl4eieyTve6BUKozE3VTzDvAeoOJ2NIhIs7YSkIIg4nEqs0=';
   var EH_NAMES = ['app.js', 'index.html', 'style.css'];
   function ehUtf8(s) {
     if (window.TextEncoder) return new TextEncoder().encode(s);

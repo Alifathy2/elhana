@@ -19,3 +19,8 @@ build/
 .env
 .env.*
 config.local.js
+
+# المفاتيح الخاصة لتوقيع التحديثات: ممنوع رفعها نهائيًا
+*.pem
+eh-private*
+.elhana/

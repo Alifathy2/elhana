@@ -22,10 +22,4 @@
 - `version.json` — ملف رقم الإصدار الحالي.
 - `COPYRIGHT.md` — تنويه حقوق الملكية الفكرية.
 
-## 🚀 طريقة التشغيل
-1. استنسخ المستودع:
-   ```bash
-   git clone https://github.com/Alifathy2/elhana.git
-   cd elhana
-   ```
-2. افتح `index.html` عبر خادم ويب محلي أو استضفه على GitHub Pages / خادم تطبيقات التلفاز.
+

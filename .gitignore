@@ -4,13 +4,18 @@ Thumbs.db
 *.log
 *.tmp
 *.bak
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
 
 # مجلدات التبعيات أو البناء إن وُجدت لاحقًا
 node_modules/
 dist/
 build/
 
-# ملفات إعدادات محلية أو سرية إن أضفتها مستقبلاً
+# ملفات إعدادات محلية أو سرية
 .env
 .env.*
 config.local.js

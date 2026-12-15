@@ -2316,11 +2316,22 @@ var qrcode = function() {
   function nowMs() { return Date.now() + timeOffset; }
   function nowDate() { return new Date(nowMs()); }
   var play = { live: false, list: null, index: 0, url: '', master: '', title: '', triedTs: false, ep: null };
+  var vipLoc = null;
 
   function store(k, v) {
     try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; }
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function safeUrl(u, allowDataImg) {
+    var s = String(u == null ? '' : u).trim();
+    if (!s) return '';
+    if (allowDataImg && /^data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+/=]+$/i.test(s)) return s;
+    if (/^https?:\/\/[^\s"'<>]+$/i.test(s)) return s;
+    return '';
+  }
+  function isMixedContent(u) {
+    return location.protocol === 'https:' && /^http:\/\//i.test(String(u || '').trim());
+  }
   function busy(on) { $('loading').classList.toggle('hidden', !on); }
   function two(n) { return n < 10 ? '0' + n : '' + n; }
 
@@ -2522,6 +2533,9 @@ var qrcode = function() {
   }
   function attempt(c, remember, onFail) {
     var prev = { cfg: cfg, info: info, m3u: m3u }, p;
+    if (isMixedContent(c.type === 'm3u' ? c.url : c.host)) {
+      toast(LANG === 'ar' ? 'تنبيه: الرابط HTTP قد يحظره المتصفح داخل صفحة HTTPS' : 'Warning: HTTP stream inside HTTPS page may be blocked by browser', 4000);
+    }
     setMsg(tr(c.type === 'm3u' ? 'm3uLoading' : 'verifying')); busy(true);
     if (c.type === 'm3u') {
       p = xhr(c.url, 120000, true).then(function (r) {
@@ -2654,9 +2668,9 @@ var qrcode = function() {
     var customBg = null;
     try { customBg = localStorage.getItem(K.bg); } catch (e) {}
     var th = currentThemeObj();
-    var finalImg = customBg || th.img || '';
+    var finalImg = safeUrl(customBg || th.img || '', true);
     if (finalImg) {
-      document.body.style.backgroundImage = 'linear-gradient(rgba(6,10,22,0.55), rgba(6,10,22,0.68)), url("' + finalImg + '")';
+      document.body.style.backgroundImage = 'linear-gradient(rgba(6,10,22,0.55), rgba(6,10,22,0.68)), url("' + encodeURI(finalImg).replace(/"/g, '%22') + '")';
     } else {
       document.body.style.backgroundImage = '';
     }
@@ -2703,17 +2717,21 @@ var qrcode = function() {
     try { localStorage.setItem(K.bg, value); } catch (e) { toast(tr('bgTooBig') || 'Image too large', 3000); return; }
     applyCustomBg(); closeBgModal(); toast(tr('bgChanged'), 3000);
   }
+  var _bgInpBound = false;
   function pickHomeBg() {
     var inp = $('bgFileInput');
     if (!inp) return;
+    if (!_bgInpBound) {
+      _bgInpBound = true;
+      inp.addEventListener('change', function () {
+        var file = inp.files && inp.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) { fitBgToScreen(ev.target.result, function (d) { if (d) saveBg(d); }); };
+        reader.readAsDataURL(file);
+      });
+    }
     inp.value = '';
-    inp.onchange = function () {
-      var file = inp.files && inp.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function (ev) { fitBgToScreen(ev.target.result, function (d) { if (d) saveBg(d); }); };
-      reader.readAsDataURL(file);
-    };
     inp.click();
   }
   function applyBgUrl() {
@@ -3973,16 +3991,18 @@ var qrcode = function() {
     if (!obj || obj.event !== 'message' || !obj.message || ph.busy) return;
     ph.busy = true;
     phoneDecrypt(String(obj.message)).then(function (p) {
-      var acct;
+      if (!p || typeof p !== 'object' || (p.t !== 'm3u' && p.t !== 'xtream')) throw new Error('x');
+      var acct, cleanName = String(p.name || '').trim().slice(0, 60);
       if (p.t === 'm3u') {
         var u = String(p.url || '').trim(); if (!u) throw new Error('x');
         if (!/^https?:\/\//i.test(u)) u = 'http://' + u;
-        acct = { type: 'm3u', name: String(p.name || '').trim() || shortUrl(u), url: u };
+        if (!safeUrl(u, false)) throw new Error('x');
+        acct = { type: 'm3u', name: cleanName || shortUrl(u), url: u };
       } else {
         var s = parseServer(p.host), user = String(p.user || '').trim(), pass = String(p.pass || '').trim();
         if (s && s.user && !user) user = s.user; if (s && s.pass && !pass) pass = s.pass;
-        if (!s || !user || !pass) throw new Error('x');
-        acct = { type: 'xtream', name: String(p.name || '').trim() || shortUrl(s.host), host: s.host, user: user, pass: pass };
+        if (!s || !safeUrl(s.host, false) || !user || !pass) throw new Error('x');
+        acct = { type: 'xtream', name: cleanName || shortUrl(s.host), host: s.host, user: user, pass: pass };
       }
       setPhoneStatus(tr('phoneGot'));
       closePhone(true);

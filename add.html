@@ -31,12 +31,12 @@
   <div class="seg"><button id="bx" class="on" type="button">Xtream Codes</button><button id="bm" type="button">M3U</button></div>
   <label id="t_name"></label><input id="name" maxlength="60" autocomplete="off">
   <div id="fx">
-    <label id="t_host"></label><input id="host" inputmode="url" autocapitalize="none" autocomplete="off" placeholder="[http://example.com:8080](http://example.com:8080)">
+    <label id="t_host"></label><input id="host" inputmode="url" autocapitalize="none" autocomplete="off" placeholder="http://example.com:8080">
     <label id="t_user"></label><input id="user" autocapitalize="none" autocomplete="off">
     <label id="t_pass"></label><input id="pass" type="password" autocapitalize="none" autocomplete="off">
   </div>
   <div id="fm" class="hide">
-    <label id="t_url"></label><input id="url" inputmode="url" autocapitalize="none" autocomplete="off" placeholder="[http://example.com/list.m3u](http://example.com/list.m3u)">
+    <label id="t_url"></label><input id="url" inputmode="url" autocapitalize="none" autocomplete="off" placeholder="http://example.com/list.m3u">
   </div>
   <button class="go" id="go" type="button"></button>
   <div class="msg" id="msg"></div>
@@ -107,7 +107,7 @@
       return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, k, data);
     }).then(function (ct) {
       var out = new Uint8Array(12 + ct.byteLength); out.set(iv, 0); out.set(new Uint8Array(ct), 12);
-      return fetch('[https://ntfy.sh/](https://ntfy.sh/)' + topic, { method: 'POST', body: bytesToB64u(out), headers: { 'Content-Type': 'text/plain' } });
+      return fetch('https://ntfy.sh/' + topic, { method: 'POST', body: bytesToB64u(out), headers: { 'Content-Type': 'text/plain' } });
     }).then(function (r) { if (!r.ok) throw new Error('http'); show('ok', T.ok); })
       .catch(function () { show('err', T.fail); $('go').disabled = false; });
   };

@@ -11,7 +11,7 @@
 ## 🛠️ التقنيات المستخدمة
 - **HTML5** (`index.html`, `add.html`)
 - **CSS3** (`style.css`)
-- **Vanilla JavaScript (ES5/ES6+)** (`app.js`)
+- **Vanilla JavaScript** (`app.js`)
 - **Web Crypto API (AES-GCM)** لتشفير بيانات الحساب المرسلة من الهاتف
 
 ## 📁 هيكل المشروع
@@ -27,3 +27,5 @@
    ```bash
    git clone https://github.com/Alifathy2/elhana.git
    cd elhana
+   ```
+2. افتح `index.html` عبر خادم ويب محلي أو استضفه على GitHub Pages / خادم تطبيقات التلفاز.

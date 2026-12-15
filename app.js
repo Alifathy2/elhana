@@ -1,27 +1,10 @@
 /* QR generator (qrcode-generator 1.4.4, MIT, (c) Kazuhiko Arase) - inlined so OTA updates carry it */
 (function(){
-//---------------------------------------------------------------------
-//
-// QR Code Generator for JavaScript
-//
-// Copyright (c) 2009 Kazuhiko Arase
-//
-// URL: http://www.d-project.com/
-//
-// Licensed under the MIT license:
-//  http://www.opensource.org/licenses/mit-license.php
-//
-// The word 'QR Code' is registered trademark of
-// DENSO WAVE INCORPORATED
-//  http://www.denso-wave.com/qrcode/faqpatent-e.html
-//
-//---------------------------------------------------------------------
+
 
 var qrcode = function() {
 
-  //---------------------------------------------------------------------
-  // qrcode
-  //---------------------------------------------------------------------
+  
 
   /**
    * qrcode
@@ -3624,7 +3607,7 @@ var qrcode = function() {
 
   /* ---------- التحديث من بعيد (مخفي ومشفر) ---------- */
   var _U2 = atob('aHR0cHM6Ly9hbGlmYXRoeTIuZ2l0aHViLmlvL2VsaGFuYQ==');
-  var APP_VER = '3.0.56';
+  var APP_VER = '3.0.57';
   var updStateMsg = '';
   function setUpdMsg(t) { updStateMsg = t || ''; var e = $('updMsg'); if (e) e.textContent = updStateMsg; }
   function cmpVer(a, b) {

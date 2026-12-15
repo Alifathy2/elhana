@@ -3624,7 +3624,7 @@ var qrcode = function() {
 
   /* ---------- التحديث من بعيد (مخفي ومشفر) ---------- */
   var _U2 = atob('aHR0cHM6Ly9hbGlmYXRoeTIuZ2l0aHViLmlvL2VsaGFuYQ==');
-  var APP_VER = '3.0.1';
+  var APP_VER = '3.0.56';
   var updStateMsg = '';
   function setUpdMsg(t) { updStateMsg = t || ''; var e = $('updMsg'); if (e) e.textContent = updStateMsg; }
   function cmpVer(a, b) {
@@ -3633,7 +3633,7 @@ var qrcode = function() {
     return 0;
   }
   /* EH-VERIFY-BEGIN  (توقيع التحديثات: ECDSA P-256 / SHA-256) */
-  var EH_PUB = 'BH/6rTO6GSw0NFXgOLXxube2L77Na3olgwylxIEgUl4eieyTve6BUKozE3VTzDvAeoOJ2NIhIs7YSkIIg4nEqs0=';
+  var EH_PUB = 'BJl06z/0t+JUCXYtoJrDBio4oTkcfJFsHgKvTDoGBNVe4m25YyScD57NU3A8MqLCCOxrQrULN7gXUV3kMwR7mSM=';
   var EH_NAMES = ['app.js', 'index.html', 'style.css'];
   function ehUtf8(s) {
     if (window.TextEncoder) return new TextEncoder().encode(s);

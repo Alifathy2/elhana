@@ -14,7 +14,7 @@
 (function () {
   'use strict';
 
-  var EH_PUB = 'BH/6rTO6GSw0NFXgOLXxube2L77Na3olgwylxIEgUl4eieyTve6BUKozE3VTzDvAeoOJ2NIhIs7YSkIIg4nEqs0=';   // base64 لنقطة P-256 غير المضغوطة (65 بايت)
+  var EH_PUB = 'BJl06z/0t+JUCXYtoJrDBio4oTkcfJFsHgKvTDoGBNVe4m25YyScD57NU3A8MqLCCOxrQrULN7gXUV3kMwR7mSM=';   // base64 لنقطة P-256 غير المضغوطة (65 بايت)
   var K_OTA = 'elhana.ota', K_TRY = 'elhana.otaTry', K_BASE = 'elhana.otabase';
   var NAMES = ['app.js', 'index.html', 'style.css'];
   var VER_RE = /^\d+(\.\d+){1,3}$/;

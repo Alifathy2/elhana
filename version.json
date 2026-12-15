@@ -1,3 +1,9 @@
 {
-  "version": "3.0.56"
+  "version": "3.0.56",
+  "files": {
+    "app.js": "bb8b7aaede52eb099026b02c8208e853b83e5ddc6188f88c704e0ae66ac92887",
+    "index.html": "ec776b9289ce7b8de7c6de2839ae0e623a3b129c29b69b317182c3e154f17640",
+    "style.css": "5410828557b7364e877a177fe2bb722a748495ffb279fef626bfa3899958ba7d"
+  },
+  "sig": "JfkRCq7IVafU6Ix2EJ+BSPtBvJoDplG05BjIzXwYN7x1PIanPbfQNO4VYt01bhhWbBtVBwoeK/qpV3/vD/up0w=="
 }

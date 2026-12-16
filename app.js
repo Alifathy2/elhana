@@ -1,10 +1,27 @@
 /* QR generator (qrcode-generator 1.4.4, MIT, (c) Kazuhiko Arase) - inlined so OTA updates carry it */
 (function(){
-
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
 
 var qrcode = function() {
 
-  
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
 
   /**
    * qrcode
@@ -2344,7 +2361,7 @@ var qrcode = function() {
       language: 'اللغة', sound: 'صوت التنقل', on: 'شغال', off: 'متوقف', clockFmt: 'صيغة الساعة', h12: '12 ساعة', h24: '24 ساعة', am: 'ص', pm: 'م', nowTime: 'الوقت الآن: ',
       sbShow: 'إظهار شريط السرعة', sbColor: 'لون شريط السرعة', cWhite: 'أبيض', cBlack: 'أسود', cYellow: 'أصفر', cCyan: 'سماوي', cGreen: 'أخضر', cRed: 'أحمر',
       stStart: 'ابدأ الاختبار', stRunning: 'جاري الاختبار…', stPing: 'زمن الاستجابة', stDown: 'التحميل', stUp: 'الرفع', stDone: 'تم الاختبار', stFail: 'فشل الاختبار، تحقق من الاتصال',
-      stNote: 'الاختبار يتصل بخوادم Cloudflare فقط عند الضغط على "ابدأ الاختبار".', exitAppBtn: 'خروج', catsLbl: 'القائمة الجانبية', phoneAddBtn: 'إضافة من الموبايل (QR)', phoneTitle: 'إضافة حساب من الموبايل', phoneStep1: '١) افتح كاميرا الموبايل وامسح الكود', phoneStep2: '٢) اكتب بيانات Xtream أو رابط M3U في الصفحة واضغط إرسال', phoneWaiting: 'في انتظار الموبايل…', phoneGot: 'تم استلام البيانات، جاري الدخول…', phoneNoCrypto: 'الشاشة دي ما بتدعمش النقل الآمن، اكتب البيانات يدوياً', phoneErr: 'تعذر الاتصال بخدمة الاستقبال، جرّب مرة تانية', phoneSecure: 'البيانات بتتشفر على الموبايل وما بتتفكش غير على الشاشة.', bgWarn: 'تنبيه: تطبيق El Hana IPTV غير مرتبط بموقع postimages.org ولا بأي موقع صور آخر، ولا يتحمل مسؤولية محتواه. استخدم الصور على مسؤوليتك.',  refreshBtn: 'تحديث الواجهة', refreshedMsg: 'تم تحديث الواجهة الرئيسية والبيانات', changeBgBtn: 'تغيير الخلفية', bgChanged: 'تم تغيير خلفية الواجهة الرئيسية', bgReset: 'تمت استعادة الخلفية الافتراضية', bgModalTitle: 'تغيير خلفية الواجهة الرئيسية', bgPhoneTitle: '1. رفع صورة من تليفونك (QR)', bgPhoneDesc: 'امسح الكود بكاميرا تليفونك لرفع الصورة على موقع استضافة مجاني ثم الصق رابط الصورة المباشر هنا، أو اختر صورة من الجهاز مباشرة:', bgDirectTitle: '2. اختيار صورة من الجهاز أو رابط مباشر', bgPickDevice: 'اختيار صورة من الجهاز / الفلاشة', bgUrlPh: 'الصق رابط الصورة المباشر (https://...)', bgApplyUrlBtn: 'تطبيق رابط الصورة', stStop: 'إنهاء الاختبار', stStopped: 'تم إيقاف الاختبار', sbSize: 'حجم خط شريط السرعة', szSmall: 'صغير', szMed: 'متوسط', szLarge: 'كبير', szXL: 'ضخم', sbPkgWarn: '⚠️ تنبيه هام: تفعيل شريط السرعة العلوي أو إجراء اختبارات السرعة المتكررة يستهلك من باقة الإنترنت (وي WE) أثناء التشغيل. إذا كنت على باقة محدودة يُنصح بإيقافه من الأعلى لتوفير الباقة.', timeSync: 'ضبط الوقت تلقائياً', timeReset: 'وقت التلفزيون', timeSyncing: 'جاري مزامنة الوقت…', timeSynced: 'تم ضبط الوقت بنجاح', timeSyncFail: 'تعذر ضبط الوقت', secThemes: 'السمات والمظهر', secSubInfo: 'بيانات الاشتراك', secDevInfo: 'بيانات الجهاز', secContact: 'تواصل بنا', secAbout: 'من نحن', secClearData: 'مسح البيانات', themeChoose: 'اختر سمة بالصور للواجهة:', bgResetBtn: 'استعادة الخلفية الافتراضية', thDefault: 'الافتراضي الملكي', thAhly: 'النادي الأهلي 🔴', thZamalek: 'نادي الزمالك ⚪', thIslamic: 'المسجد النبوي 🕌', thQuran: 'الكعبة المشرفة 🕋', thKids: 'عالم الأطفال 🧸', thAvengers: 'أفينجرز ⚡', thIronman: 'أيرون مان 🦾', thGold: 'الذهبي الفاخر ✨', thMidnight: 'ليلي هادئ 🌙', praiseTop: '⭐ عمل استثنائي بتقييم مرتفع على IMDb! يُعد من أبرز الأعمال الموصى بمشاهدتها لما يتميز به من حبكة مشوقة وإخراج متقن.', praiseGood: '🎬 عمل مميز يحظى بإشادة الجمهور على IMDb، يجمع بين الإثارة وجودة الأداء التمثيلي.', praiseAvg: '🍿 خيار ترفيهي ممتع للمشاهدة العائلية ومتابعي هذا التصنيف.', subUser: 'اسم المستخدم', subStatus: 'حالة الاشتراك', subExp: 'تاريخ الانتهاء', subMaxConn: 'أقصى عدد أجهزة', subActiveConn: 'المتصل حالياً', subServer: 'رابط السيرفر', subType: 'نوع الحساب', devPlatform: 'نظام التشغيل', devRes: 'دقة الشاشة', devLang: 'لغة الجهاز', devNet: 'حالة الاتصال', devAppVer: 'إصدار التطبيق', devStorage: 'حجم البيانات المحفوظة', contactTitle: 'يسعدنا تواصلكم معنا للدعم الفني والاستفسارات:', contactEmailLbl: 'البريد الإلكتروني', contactPhoneLbl: 'رقم الهاتف / واتساب', contactDevLbl: 'المطور', aboutText: 'تطبيق El Hana IPTV هو مشغّل وسائط ذكي متطور مصمم خصيصاً لشاشات LG (webOS) وسامسونج (Tizen) الذكية، يوفّر تجربة مشاهدة سلسة وسريعة للقنوات المباشرة والأفلام والمسلسلات بجودة عالية مع دعم تعدد الحسابات والسمات المخصصة.\n\nتنويه قانوني: التطبيق عبارة عن مشغّل تقني فقط ولا يتضمن أو يبيع أي محتوى مرئي.', clearWarn: 'سيؤدي مسح البيانات إلى حذف جميع الحسابات المحفوظة، المفضلة، سجل المشاهدة، والسمات والعودة إلى نقطة البداية من جديد.', clearBtn: 'مسح جميع البيانات وإعادة التشغيل', clearDone: 'تم مسح البيانات بنجاح… جاري إعادة التشغيل', termsTitle: 'سياسة الخصوصية والشروط والأحكام', termsAccept: 'موافق (Accept)', termsDecline: 'رفض وخروج', termsText: 'مرحباً بك في تطبيق El Hana IPTV.\n\n1. طبيعة التطبيق: هذا التطبيق هو مشغّل وسائط تقني فقط، ولا يوفّر أو يبيع أو يستضيف أي قنوات تلفزيونية أو أفلام أو مسلسلات أو قوائم تشغيل.\n2. مسؤولية المحتوى: المستخدم هو المسؤول الوحيد عن الروابط والبيانات (Xtream Codes أو M3U) التي يقوم بإدخالها، ويجب أن يمتلك حقوق الوصول القانونية لها.\n3. الخصوصية: يتم حفظ بيانات اشتراكك ومفضلتك وسجل مشاهداتك محلياً على جهاز التلفزيون الخاص بك فقط ولا يتم مشاركتها مع أي طرف ثالث.\n\nبالضغط على «موافق»، فإنك تقر بموافقتك الكاملة على هذه الشروط وسياسة الخصوصية.', secUpdate: 'التحديث', updVer: 'الإصدار الحالي', updCheck: 'تحقق من التحديث', updReset: 'العودة للنسخة الأصلية', updChecking: 'جاري البحث عن تحديث…', updLatest: 'أنت على آخر إصدار', updDone: 'تم تنزيل التحديث… جاري إعادة التشغيل', updReady: 'تحديث جديد جاهز، أعد فتح التطبيق', updFail: 'تعذر التحديث، تأكد من الإنترنت', updBadSig: 'تم رفض التحديث: التوقيع غير صالح', updResetDone: 'تم الرجوع للنسخة الأصلية… جاري إعادة التشغيل'
+      stNote: 'الاختبار يتصل بخوادم Cloudflare فقط عند الضغط على "ابدأ الاختبار".', exitAppBtn: 'خروج', catsLbl: 'القائمة الجانبية', phoneAddBtn: 'إضافة من الموبايل (QR)', phoneTitle: 'إضافة حساب من الموبايل', phoneStep1: '١) افتح كاميرا الموبايل وامسح الكود', phoneStep2: '٢) اكتب بيانات Xtream أو رابط M3U في الصفحة واضغط إرسال', phoneWaiting: 'في انتظار الموبايل…', phoneGot: 'تم استلام البيانات، جاري الدخول…', phoneNoCrypto: 'الشاشة دي ما بتدعمش النقل الآمن، اكتب البيانات يدوياً', phoneErr: 'تعذر الاتصال بخدمة الاستقبال، جرّب مرة تانية', phoneSecure: 'البيانات بتتشفر على الموبايل وما بتتفكش غير على الشاشة.', bgWarn: 'تنبيه: تطبيق El Hana IPTV غير مرتبط بموقع postimages.org ولا بأي موقع صور آخر، ولا يتحمل مسؤولية محتواه. استخدم الصور على مسؤوليتك.',  refreshBtn: 'تحديث الواجهة', refreshedMsg: 'تم تحديث الواجهة الرئيسية والبيانات', changeBgBtn: 'تغيير الخلفية', bgChanged: 'تم تغيير خلفية الواجهة الرئيسية', bgReset: 'تمت استعادة الخلفية الافتراضية', bgModalTitle: 'تغيير خلفية الواجهة الرئيسية', bgPhoneTitle: '1. رفع صورة من تليفونك (QR)', bgPhoneDesc: 'امسح الكود بكاميرا تليفونك لرفع الصورة على موقع استضافة مجاني ثم الصق رابط الصورة المباشر هنا، أو اختر صورة من الجهاز مباشرة:', bgDirectTitle: '2. اختيار صورة من الجهاز أو رابط مباشر', bgPickDevice: 'اختيار صورة من الجهاز / الفلاشة', bgUrlPh: 'الصق رابط الصورة المباشر (https://...)', bgApplyUrlBtn: 'تطبيق رابط الصورة', stStop: 'إنهاء الاختبار', stStopped: 'تم إيقاف الاختبار', sbSize: 'حجم خط شريط السرعة', szSmall: 'صغير', szMed: 'متوسط', szLarge: 'كبير', szXL: 'ضخم', sbPkgWarn: '⚠️ تنبيه هام: تفعيل شريط السرعة العلوي أو إجراء اختبارات السرعة المتكررة يستهلك من باقة الإنترنت (وي WE) أثناء التشغيل. إذا كنت على باقة محدودة يُنصح بإيقافه من الأعلى لتوفير الباقة.', timeSync: 'ضبط الوقت تلقائياً', timeReset: 'وقت التلفزيون', timeSyncing: 'جاري مزامنة الوقت…', timeSynced: 'تم ضبط الوقت بنجاح', timeSyncFail: 'تعذر ضبط الوقت', secThemes: 'السمات والمظهر', secSubInfo: 'بيانات الاشتراك', secDevInfo: 'بيانات الجهاز', secContact: 'تواصل بنا', secAbout: 'من نحن', secClearData: 'مسح البيانات', themeChoose: 'اختر سمة بالصور للواجهة:', bgResetBtn: 'استعادة الخلفية الافتراضية', thDefault: 'الافتراضي الملكي', thAhly: 'النادي الأهلي 🔴', thZamalek: 'نادي الزمالك ⚪', thIslamic: 'المسجد النبوي 🕌', thQuran: 'الكعبة المشرفة 🕋', thKids: 'عالم الأطفال 🧸', thAvengers: 'أفينجرز ⚡', thIronman: 'أيرون مان 🦾', thGold: 'الذهبي الفاخر ✨', thMidnight: 'ليلي هادئ 🌙', praiseTop: '⭐ عمل استثنائي بتقييم مرتفع على IMDb! يُعد من أبرز الأعمال الموصى بمشاهدتها لما يتميز به من حبكة مشوقة وإخراج متقن.', praiseGood: '🎬 عمل مميز يحظى بإشادة الجمهور على IMDb، يجمع بين الإثارة وجودة الأداء التمثيلي.', praiseAvg: '🍿 خيار ترفيهي ممتع للمشاهدة العائلية ومتابعي هذا التصنيف.', subUser: 'اسم المستخدم', subStatus: 'حالة الاشتراك', subExp: 'تاريخ الانتهاء', subMaxConn: 'أقصى عدد أجهزة', subActiveConn: 'المتصل حالياً', subServer: 'رابط السيرفر', subType: 'نوع الحساب', devPlatform: 'نظام التشغيل', devRes: 'دقة الشاشة', devLang: 'لغة الجهاز', devNet: 'حالة الاتصال', devAppVer: 'إصدار التطبيق', devStorage: 'حجم البيانات المحفوظة', contactTitle: 'يسعدنا تواصلكم معنا للدعم الفني والاستفسارات:', contactEmailLbl: 'البريد الإلكتروني', contactPhoneLbl: 'رقم الهاتف / واتساب', contactDevLbl: 'المطور', aboutText: 'تطبيق El Hana IPTV هو مشغّل وسائط ذكي متطور مصمم خصيصاً لشاشات LG (webOS) وسامسونج (Tizen) الذكية، يوفّر تجربة مشاهدة سلسة وسريعة للقنوات المباشرة والأفلام والمسلسلات بجودة عالية مع دعم تعدد الحسابات والسمات المخصصة.\n\nتنويه قانوني: التطبيق عبارة عن مشغّل تقني فقط ولا يتضمن أو يبيع أي محتوى مرئي.', clearWarn: 'سيؤدي مسح البيانات إلى حذف جميع الحسابات المحفوظة، المفضلة، سجل المشاهدة، والسمات والعودة إلى نقطة البداية من جديد.', clearBtn: 'مسح جميع البيانات وإعادة التشغيل', clearDone: 'تم مسح البيانات بنجاح… جاري إعادة التشغيل', termsTitle: 'سياسة الخصوصية والشروط والأحكام', termsAccept: 'موافق (Accept)', termsDecline: 'رفض وخروج', termsText: 'مرحباً بك في تطبيق El Hana IPTV.\n\n1. طبيعة التطبيق: هذا التطبيق هو مشغّل وسائط تقني فقط، ولا يوفّر أو يبيع أو يستضيف أي قنوات تلفزيونية أو أفلام أو مسلسلات أو قوائم تشغيل.\n2. مسؤولية المحتوى: المستخدم هو المسؤول الوحيد عن الروابط والبيانات (Xtream Codes أو M3U) التي يقوم بإدخالها، ويجب أن يمتلك حقوق الوصول القانونية لها.\n3. الخصوصية: يتم حفظ بيانات اشتراكك ومفضلتك وسجل مشاهداتك محلياً على جهاز التلفزيون الخاص بك فقط ولا يتم مشاركتها مع أي طرف ثالث.\n\nبالضغط على «موافق»، فإنك تقر بموافقتك الكاملة على هذه الشروط وسياسة الخصوصية.', secUpdate: 'التحديث', updVer: 'الإصدار الحالي', updCheck: 'تحقق من التحديث', updReset: 'العودة للنسخة الأصلية', updChecking: 'جاري البحث عن تحديث…', updLatest: 'أنت على آخر إصدار', updDone: 'تم تنزيل التحديث… جاري إعادة التشغيل', updReady: 'تحديث جديد جاهز، أعد فتح التطبيق', updFail: 'تعذر التحديث، تأكد من الإنترنت', updBadSig: 'تم رفض التحديث: التوقيع غير صالح', updReadyTitle: 'تحديث جديد جاهز 🎉', updReadyBody: 'تم تنزيل الإصدار {v} من التطبيق.\nأعد تشغيل التطبيق الآن لتفعيل التحديث.', updNowBtn: 'إعادة التشغيل الآن', updLaterBtn: 'لاحقًا', updDoneTitle: 'تم تحديث التطبيق ✔', updDoneBody: 'أصبح تطبيقك الآن على الإصدار {v}.\nالجديد في هذا الإصدار:', updResetDone: 'تم الرجوع للنسخة الأصلية… جاري إعادة التشغيل'
     },
     en: {
       name_ph: 'Account name (e.g. Home)', host_ph: 'Server URL or full get.php link', user_ph: 'Username', pass_ph: 'Password', m3u_ph: 'M3U playlist URL',
@@ -2370,7 +2387,7 @@ var qrcode = function() {
       language: 'Language', sound: 'Navigation sound', on: 'On', off: 'Off', clockFmt: 'Clock format', h12: '12-hour', h24: '24-hour', am: 'AM', pm: 'PM', nowTime: 'Current time: ',
       sbShow: 'Show speed bar', sbColor: 'Speed bar color', cWhite: 'White', cBlack: 'Black', cYellow: 'Yellow', cCyan: 'Cyan', cGreen: 'Green', cRed: 'Red',
       stStart: 'Start test', stRunning: 'Testing…', stPing: 'Ping', stDown: 'Download', stUp: 'Upload', stDone: 'Test complete', stFail: 'Test failed, check your connection',
-      stNote: 'The test connects to Cloudflare servers only when you press "Start test".', exitAppBtn: 'Exit', catsLbl: 'Sidebar', phoneAddBtn: 'Add from phone (QR)', phoneTitle: 'Add an account from your phone', phoneStep1: '1) Scan this code with your phone camera', phoneStep2: '2) Enter your Xtream details or M3U link on the page and press Send', phoneWaiting: 'Waiting for your phone…', phoneGot: 'Details received, signing in…', phoneNoCrypto: 'This TV does not support secure transfer; please type the details', phoneErr: 'Could not reach the relay service, please try again', phoneSecure: 'Details are encrypted on your phone and only decrypted here on the TV.', bgWarn: 'Notice: El Hana IPTV is not affiliated with postimages.org or any other image website and is not responsible for their content. Use images at your own risk.',  refreshBtn: 'Refresh UI', refreshedMsg: 'Home interface & cache refreshed', changeBgBtn: 'Change Background', bgChanged: 'Home background updated', bgReset: 'Default background restored', bgModalTitle: 'Change Home Screen Background', bgPhoneTitle: '1. Upload from Phone (QR)', bgPhoneDesc: 'Scan this QR code with your phone to upload your photo and paste the direct image link, or pick directly from your device:', bgDirectTitle: '2. Device File or Direct Image URL', bgPickDevice: 'Choose Image from Device / USB', bgUrlPh: 'Paste direct image URL (https://...)', bgApplyUrlBtn: 'Apply Image URL', stStop: 'Stop test', stStopped: 'Test stopped', sbSize: 'Speed bar font size', szSmall: 'Small', szMed: 'Medium', szLarge: 'Large', szXL: 'Extra Large', sbPkgWarn: '⚠️ Data Usage Warning: Enabling the top speed bar or running repeated speed tests consumes mobile/home internet quota (WE) while streaming. Turn it off above if you are on a limited data plan.', timeSync: 'Sync time automatically', timeReset: 'Use TV time', timeSyncing: 'Syncing time…', timeSynced: 'Time synced successfully', timeSyncFail: 'Time sync failed', secThemes: 'Themes', secSubInfo: 'Subscription Info', secDevInfo: 'Device Info', secContact: 'Contact Us', secAbout: 'About Us', secClearData: 'Clear Data', themeChoose: 'Choose a visual theme for the interface:', bgResetBtn: 'Reset Default Background', thDefault: 'Royal Default', thAhly: 'Al Ahly SC 🔴', thZamalek: 'Zamalek SC ⚪', thIslamic: 'Prophet Mosque 🕌', thQuran: 'Holy Kaaba 🕋', thKids: 'Kids World 🧸', thAvengers: 'Avengers ⚡', thIronman: 'Iron Man 🦾', thGold: 'Luxury Gold ✨', thMidnight: 'Midnight Calm 🌙', praiseTop: '⭐ Critically acclaimed on IMDb! Highly recommended for its gripping storyline and top-tier production.', praiseGood: '🎬 Popular title praised by viewers on IMDb, featuring strong performances and engaging direction.', praiseAvg: '🍿 Entertaining pick for fans of this genre.', subUser: 'Username', subStatus: 'Status', subExp: 'Expiration Date', subMaxConn: 'Max Connections', subActiveConn: 'Active Connections', subServer: 'Server URL', subType: 'Account Type', devPlatform: 'Platform / OS', devRes: 'Screen Resolution', devLang: 'Device Language', devNet: 'Network Status', devAppVer: 'App Version', devStorage: 'Saved Storage', contactTitle: 'Reach out to us for support and inquiries:', contactEmailLbl: 'Email', contactPhoneLbl: 'Phone / WhatsApp', contactDevLbl: 'Developer', aboutText: 'El Hana IPTV is an advanced smart media player crafted for LG webOS and Samsung Tizen Smart TVs, offering ultra-smooth playback for Live TV, Movies, and Series with multi-account support and rich custom themes.\n\nDisclaimer: This app is strictly a media player and does not provide or sell any media content.', clearWarn: 'Clearing data will erase all saved accounts, favorites, watch progress, and custom themes, resetting the app to a fresh start.', clearBtn: 'Clear All Data & Restart', clearDone: 'All data cleared… restarting', termsTitle: 'Privacy Policy & Terms of Service', termsAccept: 'Accept', termsDecline: 'Decline & Exit', termsText: 'Welcome to El Hana IPTV.\n\n1. Media Player Only: This application is strictly a technical media player. It does not include, sell, host, or provide any TV channels, movies, series, or playlists.\n2. User Responsibility: You are solely responsible for the Xtream Codes credentials or M3U playlist links you enter and must ensure you have legal rights to access such streams.\n3. Privacy: Your account credentials, favorites, and watch progress are stored locally on your TV device only and are never shared with third parties.\n\nBy clicking "Accept", you agree to these Terms of Service and Privacy Policy.', secUpdate: 'Updates', updVer: 'Current version', updCheck: 'Check for updates', updReset: 'Revert to original', updChecking: 'Checking for updates…', updLatest: 'You are on the latest version', updDone: 'Update downloaded… restarting', updReady: 'Update ready, reopen the app', updFail: 'Update failed, check internet connection', updBadSig: 'Update rejected: invalid signature', updResetDone: 'Reverted to original… restarting'
+      stNote: 'The test connects to Cloudflare servers only when you press "Start test".', exitAppBtn: 'Exit', catsLbl: 'Sidebar', phoneAddBtn: 'Add from phone (QR)', phoneTitle: 'Add an account from your phone', phoneStep1: '1) Scan this code with your phone camera', phoneStep2: '2) Enter your Xtream details or M3U link on the page and press Send', phoneWaiting: 'Waiting for your phone…', phoneGot: 'Details received, signing in…', phoneNoCrypto: 'This TV does not support secure transfer; please type the details', phoneErr: 'Could not reach the relay service, please try again', phoneSecure: 'Details are encrypted on your phone and only decrypted here on the TV.', bgWarn: 'Notice: El Hana IPTV is not affiliated with postimages.org or any other image website and is not responsible for their content. Use images at your own risk.',  refreshBtn: 'Refresh UI', refreshedMsg: 'Home interface & cache refreshed', changeBgBtn: 'Change Background', bgChanged: 'Home background updated', bgReset: 'Default background restored', bgModalTitle: 'Change Home Screen Background', bgPhoneTitle: '1. Upload from Phone (QR)', bgPhoneDesc: 'Scan this QR code with your phone to upload your photo and paste the direct image link, or pick directly from your device:', bgDirectTitle: '2. Device File or Direct Image URL', bgPickDevice: 'Choose Image from Device / USB', bgUrlPh: 'Paste direct image URL (https://...)', bgApplyUrlBtn: 'Apply Image URL', stStop: 'Stop test', stStopped: 'Test stopped', sbSize: 'Speed bar font size', szSmall: 'Small', szMed: 'Medium', szLarge: 'Large', szXL: 'Extra Large', sbPkgWarn: '⚠️ Data Usage Warning: Enabling the top speed bar or running repeated speed tests consumes mobile/home internet quota (WE) while streaming. Turn it off above if you are on a limited data plan.', timeSync: 'Sync time automatically', timeReset: 'Use TV time', timeSyncing: 'Syncing time…', timeSynced: 'Time synced successfully', timeSyncFail: 'Time sync failed', secThemes: 'Themes', secSubInfo: 'Subscription Info', secDevInfo: 'Device Info', secContact: 'Contact Us', secAbout: 'About Us', secClearData: 'Clear Data', themeChoose: 'Choose a visual theme for the interface:', bgResetBtn: 'Reset Default Background', thDefault: 'Royal Default', thAhly: 'Al Ahly SC 🔴', thZamalek: 'Zamalek SC ⚪', thIslamic: 'Prophet Mosque 🕌', thQuran: 'Holy Kaaba 🕋', thKids: 'Kids World 🧸', thAvengers: 'Avengers ⚡', thIronman: 'Iron Man 🦾', thGold: 'Luxury Gold ✨', thMidnight: 'Midnight Calm 🌙', praiseTop: '⭐ Critically acclaimed on IMDb! Highly recommended for its gripping storyline and top-tier production.', praiseGood: '🎬 Popular title praised by viewers on IMDb, featuring strong performances and engaging direction.', praiseAvg: '🍿 Entertaining pick for fans of this genre.', subUser: 'Username', subStatus: 'Status', subExp: 'Expiration Date', subMaxConn: 'Max Connections', subActiveConn: 'Active Connections', subServer: 'Server URL', subType: 'Account Type', devPlatform: 'Platform / OS', devRes: 'Screen Resolution', devLang: 'Device Language', devNet: 'Network Status', devAppVer: 'App Version', devStorage: 'Saved Storage', contactTitle: 'Reach out to us for support and inquiries:', contactEmailLbl: 'Email', contactPhoneLbl: 'Phone / WhatsApp', contactDevLbl: 'Developer', aboutText: 'El Hana IPTV is an advanced smart media player crafted for LG webOS and Samsung Tizen Smart TVs, offering ultra-smooth playback for Live TV, Movies, and Series with multi-account support and rich custom themes.\n\nDisclaimer: This app is strictly a media player and does not provide or sell any media content.', clearWarn: 'Clearing data will erase all saved accounts, favorites, watch progress, and custom themes, resetting the app to a fresh start.', clearBtn: 'Clear All Data & Restart', clearDone: 'All data cleared… restarting', termsTitle: 'Privacy Policy & Terms of Service', termsAccept: 'Accept', termsDecline: 'Decline & Exit', termsText: 'Welcome to El Hana IPTV.\n\n1. Media Player Only: This application is strictly a technical media player. It does not include, sell, host, or provide any TV channels, movies, series, or playlists.\n2. User Responsibility: You are solely responsible for the Xtream Codes credentials or M3U playlist links you enter and must ensure you have legal rights to access such streams.\n3. Privacy: Your account credentials, favorites, and watch progress are stored locally on your TV device only and are never shared with third parties.\n\nBy clicking "Accept", you agree to these Terms of Service and Privacy Policy.', secUpdate: 'Updates', updVer: 'Current version', updCheck: 'Check for updates', updReset: 'Revert to original', updChecking: 'Checking for updates…', updLatest: 'You are on the latest version', updDone: 'Update downloaded… restarting', updReady: 'Update ready, reopen the app', updFail: 'Update failed, check internet connection', updBadSig: 'Update rejected: invalid signature', updReadyTitle: 'A new update is ready 🎉', updReadyBody: 'Version {v} has been downloaded.\nRestart the app now to apply it.', updNowBtn: 'Restart now', updLaterBtn: 'Later', updDoneTitle: 'App updated ✔', updDoneBody: 'Your app is now on version {v}.\nWhat is new:', updResetDone: 'Reverted to original… restarting'
     }
   };
   var LANG = store(K.lang) || (/^ar/i.test(navigator.language || '') ? 'ar' : 'en');
@@ -3427,6 +3444,7 @@ var qrcode = function() {
   var SEC_ICONS = { general: 'M4 7h16M4 12h16M4 17h16', ui: 'M4 4h7v16H4zM15 4h5v7h-5zM15 15h5v5h-5z',  themes: 'M12 3a9 9 0 1 0 0 18c3 0 1-4 4-4h2c4 0 3-14-6-14z', time: 'M12 3a9 9 0 1 0 .1 0M12 7v5l4 2', speedbar: 'M4 19V11M10 19V5M16 19v-6M21 19V8', speedtest: 'M4 17a8 8 0 1 1 16 0M12 17l4-6', subinfo: 'M3 6h18v12H3zM3 10h18', devinfo: 'M3 5h18v11H3zM8 20h8', contact: 'M4 5h16v14H4zM4 6l8 7 8-7', about: 'M12 3a9 9 0 1 0 .1 0M12 11v6M12 7v.5', update: 'M20 12a8 8 0 1 1-3-6M18 2v5h-5', cleardata: 'M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13' };
   function secIcon(id) { return '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + SEC_ICONS[id] + '"/></svg>'; }
   var LOG = [
+    ['3.0.58', 'تحديثات موقّعة رقميًا لحماية التطبيق، وإشعار واضح بعد كل تحديث', 'Digitally signed updates for protection, and a clear notice after every update'],
     ['3.0.0', 'تصميمين حسب الملفات، إصلاح التنقل والمفضلة، إيقاف الراديو', 'Designs from your files, navigation and favorites fixes, radio auto stop'],
     ['2.9.0', 'واجهة ثالثة: VIP دوري الأبطال', 'Third home: VIP Champions'],
     ['2.8.0', 'واجهة EL HANA VIP: ماتشات ومواقيت صلاة وراديو وأطفال', 'EL HANA VIP home: matches, prayer times, radio, kids'],
@@ -3607,7 +3625,7 @@ var qrcode = function() {
 
   /* ---------- التحديث من بعيد (مخفي ومشفر) ---------- */
   var _U2 = atob('aHR0cHM6Ly9hbGlmYXRoeTIuZ2l0aHViLmlvL2VsaGFuYQ==');
-  var APP_VER = '3.0.57';
+  var APP_VER = '3.0.58';
   var updStateMsg = '';
   function setUpdMsg(t) { updStateMsg = t || ''; var e = $('updMsg'); if (e) e.textContent = updStateMsg; }
   function cmpVer(a, b) {
@@ -3626,23 +3644,28 @@ var qrcode = function() {
   }
   function ehB64(s) { var r = atob(s), u = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); return u; }
   function ehHex(buf) { var v = new Uint8Array(buf), h = ''; for (var i = 0; i < v.length; i++) h += (v[i] < 16 ? '0' : '') + v[i].toString(16); return h; }
+  var ehWhy = '';   // سبب الرفض (للتشخيص): C=لا يوجد WebCrypto، M=بيانات ناقصة، L=طول المفتاح/التوقيع، H=ملف مختلف عن version.json، I=خطأ تقني، S=توقيع غير صالح
   function ehVerify(version, texts, meta) {
+    ehWhy = '';
     return new Promise(function (resolve) {
+      function no(w) { ehWhy = w; resolve(false); }
       try {
         var subtle = window.crypto && window.crypto.subtle;
-        if (!subtle || !meta || typeof meta.sig !== 'string' || !/^\d+(\.\d+){1,3}$/.test(String(version))) { resolve(false); return; }
+        if (!subtle) { no('C'); return; }
+        if (!meta || typeof meta.sig !== 'string' || !/^\d+(\.\d+){1,3}$/.test(String(version))) { no('M'); return; }
         var pub = ehB64(EH_PUB), sig = ehB64(meta.sig);
-        if (pub.length !== 65 || pub[0] !== 4 || sig.length !== 64) { resolve(false); return; }
+        if (pub.length !== 65 || pub[0] !== 4 || sig.length !== 64) { no('L'); return; }
         Promise.all(EH_NAMES.map(function (n) {
           var t = String(texts[n] || '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
           return subtle.digest('SHA-256', ehUtf8(t)).then(ehHex);
         })).then(function (hs) {
+          for (var j = 0; j < EH_NAMES.length; j++) if (meta.files && meta.files[EH_NAMES[j]] && meta.files[EH_NAMES[j]] !== hs[j]) { ehWhy = 'H:' + EH_NAMES[j]; return false; }
           var m = 'elhana-ota-v1\n' + version + '\n' + EH_NAMES.map(function (n, i) { return n + ':' + hs[i]; }).join('\n');
           return subtle.importKey('raw', pub, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']).then(function (k) {
             return subtle.verify({ name: 'ECDSA', hash: { name: 'SHA-256' } }, k, sig, ehUtf8(m));
           });
-        }).then(function (ok) { resolve(ok === true); }, function () { resolve(false); });
-      } catch (e) { resolve(false); }
+        }).then(function (ok) { if (ok !== true && !ehWhy) ehWhy = 'S'; resolve(ok === true); }, function () { no('I'); });
+      } catch (e) { no('I'); }
     });
   }
   /* EH-VERIFY-END */
@@ -3660,10 +3683,10 @@ var qrcode = function() {
       return chain.then(function () {
         if (!files['app.js'] || files['app.js'].length < 2000 || !files['style.css'] || files['style.css'].length < 500 || !/<body/i.test(files['index.html'] || '')) throw new Error('bad');
         return ehVerify(ver, files, meta).then(function (ok) {
-          if (!ok) { if (manual) setUpdMsg(tr('updBadSig')); return 'rejected'; }
+          if (!ok) { if (manual) setUpdMsg(tr('updBadSig') + ' [' + ehWhy + ' K:' + EH_PUB.slice(0, 6) + ']'); return 'rejected'; }
           store('elhana.ota', { version: ver, index: files['index.html'], css: files['style.css'], js: files['app.js'], sig: meta.sig });
           if (manual) { setUpdMsg(tr('updDone')); setTimeout(function () { location.reload(); }, 1200); }
-          else toast(tr('updReady'), 8000);
+          else notifyUpdReady(ver);
           return 'updated';
         });
       });
@@ -3868,7 +3891,8 @@ var qrcode = function() {
   /* ---------- التنقل بالريموت ---------- */
   function focusables() {
     var root;
-    if (termsOpen()) root = $('termsdlg');
+    if (updDlgOpen()) root = $('upddlg');
+    else if (termsOpen()) root = $('termsdlg');
     else if (phoneOpen()) root = $('phonedlg');
     else if (bgModalOpen()) root = $('bgdlg');
     else if (exitOpen()) root = $('exitdlg');
@@ -3940,6 +3964,36 @@ var qrcode = function() {
     store(K.terms, true);
     $('termsdlg').classList.add('hidden');
     bootAccountFlow();
+  }
+  /* ---------- نافذة إشعار التحديث (تشتغل بالريموت) ---------- */
+  var updAct = null;
+  function updDlgOpen() { var d = $('upddlg'); return !!d && !d.classList.contains('hidden'); }
+  function closeUpdDlg() { var d = $('upddlg'); if (d) d.classList.add('hidden'); updAct = null; }
+  function showUpdDlg(title, body, okLabel, okFn, laterLabel) {
+    if (updDlgOpen() || termsOpen()) return false;
+    var d = $('upddlg'), bs = 'style="width:auto;min-width:240px;padding-left:34px;padding-right:34px"';
+    if (!d) { d = document.createElement('div'); d.id = 'upddlg'; d.className = 'modal hidden'; document.body.appendChild(d); }
+    d.innerHTML = '<div class="modal-box"><div class="modal-t">' + esc(title) + '</div>' +
+      '<div dir="auto" style="font-size:32px;line-height:1.7;margin-bottom:40px;white-space:pre-line;opacity:.92">' + esc(body) + '</div>' +
+      '<div class="modal-b">' + (laterLabel ? '<button class="f btn small" id="btnUpdLater" ' + bs + '>' + esc(laterLabel) + '</button>' : '') +
+      '<button class="f btn" id="btnUpdNow" ' + bs + '>' + esc(okLabel) + '</button></div></div>';
+    updAct = okFn || null;
+    d.classList.remove('hidden');
+    $('btnUpdNow').focus();
+    return true;
+  }
+  function updDlgAct(id) { var fn = id === 'btnUpdNow' ? updAct : null; closeUpdDlg(); if (fn) fn(); }
+  function notifyUpdReady(ver) {
+    if (!playerOpen() && showUpdDlg(tr('updReadyTitle'), tr('updReadyBody').replace('{v}', ver), tr('updNowBtn'), function () { location.reload(); }, tr('updLaterBtn'))) return;
+    toast(tr('updReady'), 8000);
+  }
+  var wasTerms = false;
+  function whatsNew() {
+    var cv = (window.EH_VER && cmpVer(window.EH_VER, APP_VER) > 0) ? window.EH_VER : APP_VER, last = store('elhana.lastver');
+    if (last === cv) return;
+    if (!last && !wasTerms) { store('elhana.lastver', cv); return; }       // تثبيت جديد: مفيش إشعار
+    if (playerOpen() || termsOpen() || updDlgOpen()) return;             // نحاول تاني في التشغيل الجاي
+    if (showUpdDlg(tr('updDoneTitle'), tr('updDoneBody').replace('{v}', cv) + '\n\n' + LOG[0][LANG === 'ar' ? 1 : 2], tr('ok'), null, null)) store('elhana.lastver', cv);
   }
   var exitFocus = null;
   function exitOpen() { return !$('exitdlg').classList.contains('hidden'); }
@@ -4079,6 +4133,7 @@ var qrcode = function() {
   function goBack() {
     lastBack = Date.now();
     if (!splashDone) { hideSplash(); return; }
+    if (updDlgOpen()) { closeUpdDlg(); return; }
     if (vipOv()) { vipClose(); return; }
     if (vipBack && curScreen() === 'detail') { vipBack = false; showHome(); return; }
     if (termsOpen()) return;
@@ -4125,6 +4180,15 @@ var qrcode = function() {
   document.addEventListener('keydown', function (e) {
     var k = e.keyCode;
     if (!splashDone) { e.preventDefault(); hideSplash(); return; }
+    if (updDlgOpen()) {
+      var ud = $('upddlg');
+      if (!ud.contains(document.activeElement)) { var ub = ud.querySelector('.f'); if (ub) ub.focus(); }
+      if ((k === 461 || k === 10009) || k === 27) { e.preventDefault(); closeUpdDlg(); }
+      else if (k === 37) { e.preventDefault(); move('left'); }
+      else if (k === 39) { e.preventDefault(); move('right'); }
+      else if (k === 38 || k === 40) e.preventDefault();
+      return;
+    }
     if (termsOpen()) { if (k === 37) { e.preventDefault(); move('left'); } else if (k === 39) { e.preventDefault(); move('right'); } else if (k === 38) { e.preventDefault(); $('termsBody').scrollTop -= 80; } else if (k === 40) { e.preventDefault(); $('termsBody').scrollTop += 80; } return; }
     if (phoneOpen()) { if ((k === 461 || k === 10009) || k === 27) { e.preventDefault(); closePhone(); } else if (k === 37 || k === 38 || k === 39 || k === 40) e.preventDefault(); return; }
     if (bgModalOpen()) { if ((k === 461 || k === 10009) || k === 27) { e.preventDefault(); closeBgModal(); } else if (k === 37) { e.preventDefault(); move('left'); } else if (k === 39) { e.preventDefault(); move('right'); } else if (k === 38) { e.preventDefault(); move('up'); } else if (k === 40) { e.preventDefault(); move('down'); } return; }
@@ -4330,6 +4394,7 @@ var qrcode = function() {
     else if (t.id === 'btnPhoneClose') closePhone();
     else if (t.id === 'btnTimeSync') syncTime(true);
     else if (t.id === 'btnTimeReset') resetTimeOffset();
+    else if (t.id === 'btnUpdNow' || t.id === 'btnUpdLater') updDlgAct(t.id);
     else if (t.id === 'btnTermsAccept') acceptTerms();
     else if (t.id === 'btnTermsDecline') exitApp();
     else if (t.hasAttribute('data-theme')) { var tid = t.getAttribute('data-theme'); try { localStorage.removeItem(K.bg); } catch (er) {} applyTheme(tid); renderSettings('themes'); var tb = $('setPanel').querySelector('[data-theme="' + tid + '"]'); if (tb) tb.focus(); }
@@ -4369,10 +4434,12 @@ var qrcode = function() {
   } catch (e) {}
   initVideo(); toggleCats(store(K.cats) === true); applyLang(); applyTheme(); applySpeedbar(); applySbSize(); setLoginType('xtream');
   setInterval(updSpeed, 1000); updSpeed();
+  wasTerms = !!store(K.terms);
   setTimeout(function () {
     hideSplash();
     if (!store(K.terms)) showTerms();
   }, 1500);
+  setTimeout(whatsNew, 4500);
   setTimeout(function () { syncTime(false); initWeather(); }, 2000);
   setTimeout(function () { if (!playerOpen()) checkUpdate(false); }, 8000);
   try { localStorage.removeItem('elhana.otaTry'); } catch (e) {}
